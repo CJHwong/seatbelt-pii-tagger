@@ -97,16 +97,65 @@ def augmented(row: dict, picker: random.Random, share: float) -> dict:
 
 # Capitalized words that are not personal names. None of them is a product the planted
 # transcript set (scratch-research/plant.py) uses as a negative, so that set stays a test.
-TOOL_SWAP_WORDS = (
-    "Nginx Webpack Ansible Airflow Jupyter Pandas Tableau Figma Notion Vercel Heroku Celery Django Flask "
-    "Hadoop Mongo Bazel Gradle Maven Cargo Rollup Babel Ember Angular Astro Remix Fastly Okta Twilio"
-).split()
+TOOL_SWAP_WORDS = [
+    "Nginx",
+    "Webpack",
+    "Ansible",
+    "Airflow",
+    "Jupyter",
+    "Pandas",
+    "Tableau",
+    "Figma",
+    "Notion",
+    "Vercel",
+    "Heroku",
+    "Celery",
+    "Django",
+    "Flask",
+    "Hadoop",
+    "Mongo",
+    "Bazel",
+    "Gradle",
+    "Maven",
+    "Cargo",
+    "Rollup",
+    "Babel",
+    "Ember",
+    "Angular",
+    "Astro",
+    "Remix",
+    "Fastly",
+    "Okta",
+    "Twilio",
+]
 # Plain and invented words only. R62 swapped in tool names too, and its tool-name false alarms
 # rose: a tool name labelled person teaches that tool names can be people.
-PLAIN_SWAP_WORDS = (
-    "Window Garden Orange Silver Market Bridge Harbor Copper Meadow Summit Lantern Cobalt Velvet Granite "
-    "Trelvo Quandix Morvane Zeltrin Ospery Calvix Durnell Feyra Brisko Nalthor"
-).split()
+PLAIN_SWAP_WORDS = [
+    "Window",
+    "Garden",
+    "Orange",
+    "Silver",
+    "Market",
+    "Bridge",
+    "Harbor",
+    "Copper",
+    "Meadow",
+    "Summit",
+    "Lantern",
+    "Cobalt",
+    "Velvet",
+    "Granite",
+    "Trelvo",
+    "Quandix",
+    "Morvane",
+    "Zeltrin",
+    "Ospery",
+    "Calvix",
+    "Durnell",
+    "Feyra",
+    "Brisko",
+    "Nalthor",
+]
 SWAP_WORDS = TOOL_SWAP_WORDS + PLAIN_SWAP_WORDS
 
 
@@ -144,11 +193,54 @@ def swapped(row: dict, picker: random.Random, share: float, words: list[str] = S
 # Developer-context sources, where a lone first name or handle is common in real transcripts
 # and rare in training: 53 of r61's 55 judged dev misses are single-token values.
 DEV_SOURCES = ("synthetic/dev-transcripts", "synthetic/llm-devwork", "synthetic/llm-agentwork")
-LONE_FIRST = (
-    "Anika Bastian Callum Delphine Eitan Fatima Gideon Hiro Isla Jasper Keiko Lorenzo Maeve Nikolai "
-    "Orla Quentin Rania Silas Thea Umar Vera Wesley Ximena Yusuf Zoe Adaeze Bjorn Carmen Dario Esme "
-    "Farid Gwen Hamza Imogen Jonas Kira Leon Mila Nils Odette Paulo Ronja Soren Talia Uriel Valentina"
-).split()
+LONE_FIRST = [
+    "Anika",
+    "Bastian",
+    "Callum",
+    "Delphine",
+    "Eitan",
+    "Fatima",
+    "Gideon",
+    "Hiro",
+    "Isla",
+    "Jasper",
+    "Keiko",
+    "Lorenzo",
+    "Maeve",
+    "Nikolai",
+    "Orla",
+    "Quentin",
+    "Rania",
+    "Silas",
+    "Thea",
+    "Umar",
+    "Vera",
+    "Wesley",
+    "Ximena",
+    "Yusuf",
+    "Zoe",
+    "Adaeze",
+    "Bjorn",
+    "Carmen",
+    "Dario",
+    "Esme",
+    "Farid",
+    "Gwen",
+    "Hamza",
+    "Imogen",
+    "Jonas",
+    "Kira",
+    "Leon",
+    "Mila",
+    "Nils",
+    "Odette",
+    "Paulo",
+    "Ronja",
+    "Soren",
+    "Talia",
+    "Uriel",
+    "Valentina",
+]
 LONE_WORDS = ("dev", "ops", "code", "hub", "lab", "io", "x")
 # Each template holds one {v}. The planted evaluation sets use other templates.
 LONE_TEMPLATES = (
@@ -178,7 +270,11 @@ def lone_value(label: str, picker: random.Random) -> str:
 def _insertion_point(row: dict, picker: random.Random) -> int:
     """A random line start that no span covers or ends at."""
     inside, ends = _protected(row), {span["end"] for span in _spans(row)}
-    starts = [0] + [i + 1 for i, c in enumerate(row["text"]) if c == "\n" and i + 1 not in ends and not (i + 1 < len(inside) and inside[i + 1])]
+    starts = [0] + [
+        i + 1
+        for i, c in enumerate(row["text"])
+        if c == "\n" and i + 1 not in ends and not (i + 1 < len(inside) and inside[i + 1])
+    ]
     return picker.choice(starts)
 
 
@@ -196,7 +292,12 @@ def with_lone_name(row: dict, picker: random.Random) -> dict:
     line = template.replace("{v}", value) + "\n"
     moved = _inserted(row, at, line)
     start = at + line.index(value)
-    return {**moved, "entities": sorted(moved["entities"] + [{"start": start, "end": start + len(value), "label": label}], key=lambda s: s["start"])}
+    return {
+        **moved,
+        "entities": sorted(
+            moved["entities"] + [{"start": start, "end": start + len(value), "label": label}], key=lambda s: s["start"]
+        ),
+    }
 
 
 def lone_named(row: dict, picker: random.Random, share: float) -> dict:
@@ -209,21 +310,139 @@ def lone_named(row: dict, picker: random.Random, share: float) -> dict:
 # Name-like tool names for contrastive lines: the same developer registers as LONE_TEMPLATES,
 # no label. R63 alone raised false alarms on tool names. These words appear in no planted
 # evaluation list and in neither swap list.
-LONE_TOOLS = (
-    "Hermes Apollo Phoenix Crystal Ray Jax Meteor Falcon Electron Deno Chai Sinon Nomad Consul Relay "
-    "Keras Tornado Unity Quarkus Grails Spring Argo Istio Envoy Caddy Kong Eureka Puma Chef Salt Gerrit "
-    "Loki Tempo Thanos Cortex Jaeger Zipkin Solr Druid Trino Hive Storm Heron"
-).split()
+LONE_TOOLS = [
+    "Hermes",
+    "Apollo",
+    "Phoenix",
+    "Crystal",
+    "Ray",
+    "Jax",
+    "Meteor",
+    "Falcon",
+    "Electron",
+    "Deno",
+    "Chai",
+    "Sinon",
+    "Nomad",
+    "Consul",
+    "Relay",
+    "Keras",
+    "Tornado",
+    "Unity",
+    "Quarkus",
+    "Grails",
+    "Spring",
+    "Argo",
+    "Istio",
+    "Envoy",
+    "Caddy",
+    "Kong",
+    "Eureka",
+    "Puma",
+    "Chef",
+    "Salt",
+    "Gerrit",
+    "Loki",
+    "Tempo",
+    "Thanos",
+    "Cortex",
+    "Jaeger",
+    "Zipkin",
+    "Solr",
+    "Druid",
+    "Trino",
+    "Hive",
+    "Storm",
+    "Heron",
+]
 # A wider list for R66: more name-like tool and project names, also none in an evaluation,
 # swap or name list. R65's 44 words did not stop false alarms on unseen tool names.
-WIDE_LONE_TOOLS = LONE_TOOLS + (
-    "Percy Drone Flux Helm Tilt Rancher Falco Clair Sonar Mend Atlantis Kitchen Locust Gatling Artillery "
-    "Vegeta Siege Varnish Squid Tyk Ambassador Contour Skipper Fabio Cube Pulsar Rabbit Neon Ghost Wagtail "
-    "Plone Drupal Odoo Frappe Matrix Element Synapse Conduit Jitsi Restic Borg Velero Stash Rook Ceph Lustre "
-    "Bower Grunt Gulp Parcel Vitest Playwright Puppeteer Appium Detox Storybook Buildkite Concourse Pulumi "
-    "Crossplane Molecule Superset Metabase Redash Dremio Patroni Vitess Citus Hasura Strapi Directus "
-    "Mattermost Zulip Nextcloud Syncthing Longhorn Minio Mosquitto Zookeeper Etcd Podman Kaniko Cosign Trivy"
-).split()
+WIDE_LONE_TOOLS = LONE_TOOLS + [
+    "Percy",
+    "Drone",
+    "Flux",
+    "Helm",
+    "Tilt",
+    "Rancher",
+    "Falco",
+    "Clair",
+    "Sonar",
+    "Mend",
+    "Atlantis",
+    "Kitchen",
+    "Locust",
+    "Gatling",
+    "Artillery",
+    "Vegeta",
+    "Siege",
+    "Varnish",
+    "Squid",
+    "Tyk",
+    "Ambassador",
+    "Contour",
+    "Skipper",
+    "Fabio",
+    "Cube",
+    "Pulsar",
+    "Rabbit",
+    "Neon",
+    "Ghost",
+    "Wagtail",
+    "Plone",
+    "Drupal",
+    "Odoo",
+    "Frappe",
+    "Matrix",
+    "Element",
+    "Synapse",
+    "Conduit",
+    "Jitsi",
+    "Restic",
+    "Borg",
+    "Velero",
+    "Stash",
+    "Rook",
+    "Ceph",
+    "Lustre",
+    "Bower",
+    "Grunt",
+    "Gulp",
+    "Parcel",
+    "Vitest",
+    "Playwright",
+    "Puppeteer",
+    "Appium",
+    "Detox",
+    "Storybook",
+    "Buildkite",
+    "Concourse",
+    "Pulumi",
+    "Crossplane",
+    "Molecule",
+    "Superset",
+    "Metabase",
+    "Redash",
+    "Dremio",
+    "Patroni",
+    "Vitess",
+    "Citus",
+    "Hasura",
+    "Strapi",
+    "Directus",
+    "Mattermost",
+    "Zulip",
+    "Nextcloud",
+    "Syncthing",
+    "Longhorn",
+    "Minio",
+    "Mosquito",
+    "Zookeeper",
+    "Etcd",
+    "Podman",
+    "Kaniko",
+    "Cosign",
+    "Trivy",
+]
 TOOL_TEMPLATES = (
     "Restarting {t} service... done",
     "  image: {l}:2.4.1",

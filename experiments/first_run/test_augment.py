@@ -1,6 +1,20 @@
 import random
 
-from augment import LONE_TOOLS, PLAIN_SWAP_WORDS, WIDE_LONE_TOOLS, TOOL_SWAP_WORDS, augmented, context_swapped, lone_named, tool_lined, with_tool_line, lowercased, with_lone_name, with_social_marks, without_punctuation
+from augment import (
+    LONE_TOOLS,
+    PLAIN_SWAP_WORDS,
+    TOOL_SWAP_WORDS,
+    WIDE_LONE_TOOLS,
+    augmented,
+    context_swapped,
+    lone_named,
+    lowercased,
+    tool_lined,
+    with_lone_name,
+    with_social_marks,
+    with_tool_line,
+    without_punctuation,
+)
 
 
 def _texts(row: dict) -> list[str]:
@@ -95,7 +109,10 @@ def test_plain_swap_never_puts_a_tool_name_in_a_person_span():
 
 
 def test_tool_line_adds_text_but_no_span():
-    row = {**_row("cd /repo\nAsk Ann Lee\n", [("Ann Lee", "person")], script="latin"), "source": "synthetic/llm-agentwork"}
+    row = {
+        **_row("cd /repo\nAsk Ann Lee\n", [("Ann Lee", "person")], script="latin"),
+        "source": "synthetic/llm-agentwork",
+    }
     for seed in range(30):
         out = tool_lined(row, random.Random(seed), 1.0)
         assert _texts(out) == ["Ann Lee"]
