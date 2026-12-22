@@ -31,12 +31,22 @@ import yaml
 from pyarrow import parquet
 from transformers import BertConfig, BertForTokenClassification, PreTrainedTokenizerFast
 
-from augment import augmented
+from augment import (
+    LONE_TOOLS,
+    PLAIN_SWAP_WORDS,
+    SWAP_WORDS,
+    WIDE_LONE_TOOLS,
+    augmented,
+    lone_named,
+    swapped,
+    tool_lined,
+)
 from ema import WeightAverage
 from run_lib import (
     bench_gold,
     drop_name_repeats,
     drop_overlapping,
+    layer_scale,
     length_batches,
     mask_ignored,
     per_type_counts,
@@ -149,7 +159,10 @@ def encode_batch(tokenizer, rows: list[dict], label_index: dict[str, int]) -> li
     for row, ids, offsets in zip(rows, encoded["input_ids"], encoded["offset_mapping"], strict=True):
         spans = effective_spans(tokenizer.convert_ids_to_tokens(ids), offsets)
         tags = mask_ignored(token_tags(spans, row["entities"]), spans, row["ignore"])
-        items.append({"ids": ids, "targets": [IGNORE if tag is None else label_index[tag] for tag in tags]})
+        item = {"ids": ids, "targets": [IGNORE if tag is None else label_index[tag] for tag in tags]}
+        if row.get("frame"):  # only a --frame run keeps the key; see without_frame
+            item["frame"] = row["frame"]
+        items.append(item)
     return items
 
 
@@ -182,6 +195,11 @@ def batch_stream(
     seed: int = SEED,
     augment: float = 0.0,
     source_share: dict[str, float] | None = None,
+    swap: float = 0.0,
+    lone: float = 0.0,
+    swap_words: list[str] = SWAP_WORDS,
+    tools: float = 0.0,
+    tool_words: list[str] = LONE_TOOLS,
 ) -> Iterator[list[dict]]:
     """Endless encoded batches. Rows are drawn by SCRIPT_SHARE into a pool, and the pool
     is cut into batches of similar length, so a batch carries little padding. With
@@ -195,13 +213,27 @@ def batch_stream(
     label_index = {label: index for index, label in enumerate(labels)}
     picker = random.Random(seed)
     noise = random.Random(seed + 1)
+    swaps = random.Random(seed + 3)
+    lones = random.Random(seed + 4)
+    tool_lines = random.Random(seed + 5)
     draws = {name: boosted_picker(buckets[name], source_share or {}, picker) for name in names}
     while True:
         pool_rows = [draws[name]() for name in picker.choices(names, weights, k=batch_size * POOL_BATCHES)]
         pool_rows = [augmented(row, noise, augment) for row in pool_rows] if augment else pool_rows
+        pool_rows = [swapped(row, swaps, swap, swap_words) for row in pool_rows] if swap else pool_rows
+        pool_rows = [lone_named(row, lones, lone) for row in pool_rows] if lone else pool_rows
+        pool_rows = [tool_lined(row, tool_lines, tools, tool_words) for row in pool_rows] if tools else pool_rows
         items = encode_batch(tokenizer, pool_rows, label_index)
         for indices in length_batches([len(item["ids"]) for item in items], batch_size, picker):
             yield [items[index] for index in indices]
+
+
+def swap_words_of(settings) -> list[str]:
+    return PLAIN_SWAP_WORDS if settings.swap_plain else SWAP_WORDS
+
+
+def tool_words_of(settings) -> list[str]:
+    return WIDE_LONE_TOOLS if settings.lone_tools_wide else LONE_TOOLS
 
 
 def parse_share(value: str) -> tuple[str, float]:
@@ -253,15 +285,37 @@ def distill_loss(student_logits: torch.Tensor, teachers: list, batch: dict) -> t
     return DISTILL_TEMPERATURE**2 * divergence
 
 
+def parameter_groups(model, decay: float) -> list[dict]:
+    """One optimizer group per learning-rate scale; a decay of 1 gives one group."""
+    layers = model.config.num_hidden_layers
+    groups: dict[float, list] = defaultdict(list)
+    for name, parameter in model.named_parameters():
+        groups[layer_scale(name, layers, decay)].append(parameter)
+    return [{"params": params, "scale": scale} for scale, params in groups.items()]
+
+
 def train(model, tokenizer, rows: list[dict], labels: list[str], settings: argparse.Namespace, run_dir: Path) -> dict:
     steps, lr = settings.steps, settings.lr
     shares = dict(parse_share(value) for value in settings.source_share)
-    stream = batch_stream(tokenizer, rows, labels, settings.batch, settings.seed, settings.augment, shares)
+    stream = batch_stream(
+        tokenizer,
+        rows,
+        labels,
+        settings.batch,
+        settings.seed,
+        settings.augment,
+        shares,
+        settings.swap_names,
+        settings.lone_names,
+        swap_words_of(settings),
+        settings.lone_tools,
+        tool_words_of(settings),
+    )
     late_step = int(steps * settings.late_from) if settings.late_share else None
     if settings.probe_steps:
         probe_head(model, stream, tokenizer.pad_token_id, settings.probe_steps, settings.bf16)
     teachers = load_teachers(settings.teacher, settings.build)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
+    optimizer = torch.optim.AdamW(parameter_groups(model, settings.layer_decay), lr=lr, weight_decay=0.01)
     warmup = max(1, int(steps * WARMUP_SHARE))
     averages: list[WeightAverage] = []
     model.train()
@@ -271,10 +325,21 @@ def train(model, tokenizer, rows: list[dict], labels: list[str], settings: argpa
             if step == late_step:  # domain upsampling at the end of training (Blakeney et al. 2024)
                 late = shares | dict(parse_share(value) for value in settings.late_share)
                 stream = batch_stream(
-                    tokenizer, rows, labels, settings.batch, settings.seed + 2, settings.augment, late
+                    tokenizer,
+                    rows,
+                    labels,
+                    settings.batch,
+                    settings.seed + 2,
+                    settings.augment,
+                    late,
+                    settings.swap_names,
+                    settings.lone_names,
+                    swap_words_of(settings),
+                    settings.lone_tools,
+                    tool_words_of(settings),
                 )
             for group in optimizer.param_groups:
-                group["lr"] = learning_rate_at(step, steps, lr)
+                group["lr"] = learning_rate_at(step, steps, lr) * group["scale"]
             batch = padded(next(stream), tokenizer.pad_token_id, with_targets=True)
             with torch.autocast(DEVICE.type, dtype=torch.bfloat16, enabled=settings.bf16):
                 output = model(**batch)
@@ -394,9 +459,18 @@ def evaluate_benchmark(model, tokenizer, labels: list[str]) -> dict:
     return report
 
 
-def evaluate(model, tokenizer, labels: list[str]) -> dict:
+def without_frame(rows: list[dict]) -> list[dict]:
+    """A build marks tool call and tool output rows with "frame": 1. A run without --frame must
+    not see it, so it trains and scores exactly as before the key existed."""
+    for row in rows:
+        row.pop("frame", None)
+    return rows
+
+
+def evaluate(model, tokenizer, labels: list[str], frame: bool = False) -> dict:
     started = time.monotonic()
     dev = read_jsonl(DATA / "prepared/dev.jsonl")
+    dev = dev if frame else without_frame(dev)
     heldout = [
         {"text": row["text"], "entities": [s for s in row["spans"] if s["label"] != "ignore"]}
         for row in read_jsonl(DATA / "synthetic/heldout.jsonl")
@@ -443,7 +517,7 @@ def load_checkpoint(checkpoint: Path) -> tuple[BertForTokenClassification, PreTr
 
 def evaluate_checkpoint(run_dir: Path, checkpoint: str) -> None:
     model, tokenizer, labels = load_checkpoint(run_dir / checkpoint)
-    report = evaluate(model, tokenizer, labels)
+    report = evaluate(model, tokenizer, labels, json.loads((run_dir / "run.json").read_text()).get("frame", False))
     (run_dir / f"eval-{Path(checkpoint).stem}.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))
 
@@ -458,6 +532,9 @@ def parse_arguments() -> argparse.Namespace:
     train_mode.add_argument("--build", default="build-prepared")
     train_mode.add_argument("--batch", type=int, default=32)
     train_mode.add_argument("--bf16", action="store_true", help="bfloat16 autocast, about 38%% faster on Apple silicon")
+    train_mode.add_argument(
+        "--frame", action="store_true", help="feed a build's tool-window marker as the segment id (token_type_ids)"
+    )
     train_mode.add_argument(
         "--without", action="append", default=[], metavar="SOURCE", help="drop a source's rows, for an A/B control"
     )
@@ -474,6 +551,33 @@ def parse_arguments() -> argparse.Namespace:
     )
     train_mode.add_argument(
         "--augment", type=float, default=0.0, metavar="SHARE", help="share of rows given social-media noise"
+    )
+    train_mode.add_argument(
+        "--swap-names",
+        type=float,
+        default=0.0,
+        metavar="SHARE",
+        help="share of Latin rows whose person spans are filled with words that are not names",
+    )
+    train_mode.add_argument(
+        "--lone-names",
+        type=float,
+        default=0.0,
+        metavar="SHARE",
+        help="share of developer-context rows given one line with a lone first name or handle",
+    )
+    train_mode.add_argument(
+        "--swap-plain", action="store_true", help="--swap-names uses plain and invented words only, no tool names"
+    )
+    train_mode.add_argument(
+        "--lone-tools",
+        type=float,
+        default=0.0,
+        metavar="SHARE",
+        help="share of developer-context rows given one unlabelled line with a name-like tool name",
+    )
+    train_mode.add_argument(
+        "--lone-tools-wide", action="store_true", help="--lone-tools draws from the wider tool-name list"
     )
     train_mode.add_argument(
         "--source-share",
@@ -500,6 +604,13 @@ def parse_arguments() -> argparse.Namespace:
         "--teacher", action="append", default=[], metavar="RUN", help="distil from this finished run (repeatable)"
     )
     train_mode.add_argument(
+        "--layer-decay",
+        type=float,
+        default=1.0,
+        metavar="FACTOR",
+        help="learning-rate factor per layer down from the top (ULMFiT discriminative rates); 1 is off",
+    )
+    train_mode.add_argument(
         "--probe-steps", type=int, default=0, metavar="N", help="first train only the head for N steps (LP-FT)"
     )
     train_mode.add_argument(
@@ -520,12 +631,15 @@ def main() -> None:
     steps, lr = arguments.steps, arguments.lr
     torch.manual_seed(arguments.seed)
     run_dir.mkdir(parents=True, exist_ok=True)
-    (run_dir / "run.json").write_text(json.dumps({"build": arguments.build}))
+    (run_dir / "run.json").write_text(
+        json.dumps({"build": arguments.build} | ({"frame": True} if arguments.frame else {}))
+    )
     build = build_of(run_dir)
     tokenizer = load_tokenizer(build)
     labels = bioes_labels(list(TYPES))
     rows = [row for row in read_jsonl(DATA / "prepared/train.jsonl") if row.get("source") not in arguments.without]
     rows = capped(rows, arguments.cap)
+    rows = rows if arguments.frame else without_frame(rows)
     model = load_model(build, len(tokenizer), tokenizer.pad_token_id, len(labels))
     result = {
         "build": arguments.build,
@@ -538,7 +652,13 @@ def main() -> None:
         "cap": arguments.cap,
         "ema": arguments.ema,
         "augment": arguments.augment,
+        "swap_names": arguments.swap_names,
+        "lone_names": arguments.lone_names,
+        "swap_plain": arguments.swap_plain,
+        "lone_tools": arguments.lone_tools,
+        "lone_tools_wide": arguments.lone_tools_wide,
         "probe_steps": arguments.probe_steps,
+        "layer_decay": arguments.layer_decay,
         "teachers": arguments.teacher,
         "source_share": arguments.source_share,
         "late_share": arguments.late_share,
@@ -551,7 +671,7 @@ def main() -> None:
     }
     result |= train(model, tokenizer, rows, labels, arguments, run_dir)
     (run_dir / "result.json").write_text(json.dumps(result, indent=2))
-    result["eval"] = evaluate(model, tokenizer, labels)
+    result["eval"] = evaluate(model, tokenizer, labels, arguments.frame)
     (run_dir / "result.json").write_text(json.dumps(result, indent=2))
     print(json.dumps(result, indent=2))
 

@@ -36,6 +36,7 @@ RELEASE = release_run()
 PUBLIC_SYSTEMS = [
     RELEASE,
     f"{RELEASE}_post_pub_plc_off_thr_keys",
+    f"{RELEASE}_post_pub_plc_off_thr_keys_judge",
     f"{RELEASE}_onnx8",
     f"{RELEASE}_onnx8_post_pub_plc_off_thr_keys",
     "opf",

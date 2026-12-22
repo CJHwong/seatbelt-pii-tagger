@@ -1,5 +1,7 @@
 # seatbelt-pii-tagger 2026.10: a 35M-parameter PII tagger for English, Simplified Chinese and Traditional Chinese
 
+**This report describes release 2026.10.** [release_2026.12.md](release_2026.12.md) lists what changed since then. `tables.md` holds the scores of the newest release, so its numbers differ from the ones below.
+
 Technical report. Paths are relative to the repository root. Every result comes from `experiments/compare/runs/tables.md`, which `experiments/compare/tables.py` writes from the saved scores. In every table, "ours" marks a set built for this model, and "public" marks a published dataset.
 
 ## 1. Summary
