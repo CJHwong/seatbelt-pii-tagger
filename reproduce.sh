@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild the release from public data: fetch, build, train, run the chain, score, export.
+# Rebuild the release from public data: fetch, build, train, export, train the judge, score.
 #
 # usage: ./reproduce.sh
 #   TRAIN_STEPS   training steps, 10000 for the release (a smaller number makes a quick check)
@@ -14,7 +14,7 @@ cd "$(dirname "$0")"
 ROOT=$PWD
 STEPS=${TRAIN_STEPS:-10000}
 DATA_REPO=CJHwong/seatbelt-pii-tagger-data
-DATA_REVISION=2026.10
+DATA_REVISION=2026.12
 
 echo "== 1. public datasets and external sources"
 uv run scripts/fetch_data.py
@@ -38,23 +38,31 @@ uv run scripts/build_training_set.py
 (cd experiments/vocab_prune && uv run --script build_pruned.py --corpus prepared --split-punctuation \
   --extra-corpus ../../data/wikimedia/wiki_traditional/texts.jsonl --out build-split-tw)
 
-echo "== 5. train $STEPS steps"
-(cd experiments/first_run && uv run --script train.py train release "$STEPS" \
-  --lr 4.2e-4 --batch 64 --bf16 --build build-split-tw --seed 7 --probe-steps 1000 \
+echo "== 5. train $STEPS steps, then the release's shifts on two types"
+(cd experiments/first_run && uv run --script train.py train trained "$STEPS" \
+  --lr 4.2e-4 --batch 64 --bf16 --build build-split-tw --seed 99 --probe-steps 1000 \
   --cap synthetic/rule-secrets:zh-Hans:1250 \
   --source-share synthetic/llm-social:0.1 --source-share synthetic/dev-transcripts:0.05 \
-  --source-share synthetic/llm-devwork:0.03 --source-share synthetic/llm-agentwork:0.03)
+  --source-share synthetic/llm-devwork:0.03 --source-share synthetic/llm-agentwork:0.03 \
+  --source-share synthetic/digit-contrast:0.03 --source-share synthetic/field-contrast:0.03
+uv run --script shift_labels.py trained release person=-0.4771 username=-0.8403)
 
-echo "== 6. chain, scores and tables"
-bash experiments/compare/chain.sh release
-(cd experiments/compare && for group in comparison generalization blind rules benchmarks published; do
-  HF_HUB_OFFLINE=1 uv run --script score.py "$group" > "runs/score.$group.log"
-done && uv run --script tables.py)
-
-echo "== 7. export"
+echo "== 6. export, and the judge"
 (cd experiments/export && uv run --script export_onnx.py release)
 # Core ML runs only on macOS; the hook falls back to the int8 graph without it.
 if [ "$(uname -sm)" = "Darwin arm64" ]; then
   (cd experiments/export && uv run --script export_coreml.py release)
 fi
+python3 experiments/judge/make_pairs.py  # writes the same rows the release data holds
+(cd experiments/judge && uv run --script train_judge.py release 21 && uv run --script export_judge.py release)
+cp experiments/judge/build/release/judge.int8.onnx experiments/export/build/release/
+
+echo "== 7. chain, judge, scores and tables"
+bash experiments/compare/chain.sh release
+(cd experiments/compare && HF_HUB_OFFLINE=1 uv run --script apply_judge.py \
+  release_post_pub_plc_off_thr_keys ../export/build/release)
+(cd experiments/compare && for group in comparison generalization blind rules benchmarks published; do
+  HF_HUB_OFFLINE=1 uv run --script score.py "$group" > "runs/score.$group.log"
+done && uv run --script tables.py)
+
 echo "done: experiments/export/build/release, experiments/compare/runs/tables.md"

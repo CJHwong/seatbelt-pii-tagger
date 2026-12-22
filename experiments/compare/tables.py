@@ -6,8 +6,8 @@
 
 usage: uv run --script tables.py   -> runs/tables.md, printed
 
-Columns: the release run raw, the release with the chain agent-seatbelt runs after it, and
-the five external systems. Every set sits in one suite. A suite row is the mean of one
+Columns: the release run raw, the release with the chain agent-seatbelt runs after it, the
+same with the judge (apply_judge.py), and the five external systems. Every set sits in one suite. A suite row is the mean of one
 metric over that suite's sets, so F1 and recall never share a mean, and clean rows flagged
 add up. Each row names its metric and its better direction, and bold is the best in the
 row. "ours" marks a set built for this model, "public" a published dataset. The private
@@ -231,7 +231,8 @@ def transcript_rows(names: list[str]) -> list[list[str]]:
 
 def columns() -> dict[str, str]:
     run = release_run()
-    return {run: "raw", f"{run}_post_pub_plc_off_thr_keys": "+ chain", **EXTERNAL}
+    chain = f"{run}_post_pub_plc_off_thr_keys"
+    return {run: "raw", chain: "+ chain", f"{chain}_judge": "+ judge", **EXTERNAL}
 
 
 def report(groups: dict[str, list[dict]]) -> list[str]:
