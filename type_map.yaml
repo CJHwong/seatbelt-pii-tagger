@@ -408,6 +408,14 @@ datasets:
     labels:
       secret: secret
 
+  synthetic/code-contrast:  # scripts/code_contrast.py writes final types; identity map
+    include: true
+    languages: null
+    keep_chinese: true
+    labels:
+      secret: secret
+      person: person
+
   synthetic/digit-contrast:  # scripts/digit_contrast.py writes final types; identity map
     include: true
     languages: null

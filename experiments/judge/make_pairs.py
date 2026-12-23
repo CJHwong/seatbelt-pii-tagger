@@ -1,6 +1,10 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["faker"]
+# ///
 """Write the judge's made-up training rows: the same value as a secret and as a harmless ID.
 
-usage: python experiments/judge/make_pairs.py   -> data/synthetic/secret_judge/{train,pick}.jsonl
+usage: uv run --script experiments/judge/make_pairs.py   -> data/synthetic/secret_judge/{train,pick}.jsonl
 
 The tagger flags a value by its shape, so a request ID and an API key look the same to it.
 Most rows here come in pairs that share the value and the frame, and only the name beside
@@ -53,8 +57,12 @@ from sentences import (
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data/synthetic/secret_judge"
 sys.path.insert(0, str(ROOT / "scripts"))
+from code_contrast import FRAMES as CODE_CONTRAST_FRAMES
+from code_contrast import SLOT as CODE_SLOT
+from code_contrast import code_values, seeded
 from sentence_contrast import bare_id, load_bare_id_frames, load_pairs
 
+CODE_CONTRAST = json.loads(CODE_CONTRAST_FRAMES.read_text(encoding="utf-8"))
 BARE_ID_FRAMES = load_bare_id_frames()
 ID_SLOT = re.compile(r"\{(commit|short|digest|uuid)\}")
 COMMIT = re.compile("[0-9a-f]{40}")
@@ -81,8 +89,9 @@ PREFIXES = [
     "default",
 ]
 SUFFIXES = ["a", "b", "1", "2", "value", "prod", "enc", "text"]
-SENTENCE_SHARE = 0.5  # sentence pairs per draw of the other kinds
+SENTENCE_SHARE = 1.0  # sentence pairs per draw of the other kinds
 BARE_ID_SHARE = 0.15  # terminal output with unnamed commits, digests and UUIDs, per draw
+CODE_SHARE = 0.4  # code with short passwords, and look-alikes that hold none, per draw
 UNCLEAR_SHARE = 0.24  # names that say nothing: the value stays a secret
 DISTRACTED_SHARE = 0.4  # secrets with an ID's name elsewhere in the sentence
 WRITTEN_SHARE = 0.7  # of those pairs, the share from sentence_pairs.json; the rest are composed
@@ -251,6 +260,29 @@ def bare_id_rows(picker: random.Random) -> list[dict]:
     return [{"text": text, "candidates": [{"start": start, "end": start + len(value), "target": 0.0, "weight": 1.0}]}]
 
 
+def code_rows(picker: random.Random, faker) -> list[dict]:
+    """Code with a password, code with a harmless value in such a place, and a code or password in a message."""
+    rows, kinds = (
+        [],
+        ["secret", "secret", "harmless", "harmless_values", picker.choice(["codes", "passwords_in_prose"])],
+    )
+    for kind in kinds:
+        frame = picker.choice([frame for frame in CODE_CONTRAST[kind] if CODE_SLOT.search(frame)])
+        slots = list(CODE_SLOT.finditer(frame))
+        marked, values = picker.choice(slots), code_values(picker, faker, CODE_CONTRAST)
+        fill = lambda text, made=values: CODE_SLOT.sub(lambda slot: made[slot[1]], text)
+        before, value, after = fill(frame[: marked.start()]), values[marked[1]], fill(frame[marked.end() :])
+        text, start = surrounded(picker, before + value + after, len(before))
+        candidate = {
+            "start": start,
+            "end": start + len(value),
+            "target": float(not kind.startswith("harmless")),
+            "weight": 1.0,
+        }
+        rows.append({"text": text, "candidates": [candidate]})
+    return rows
+
+
 def draw(picker: random.Random) -> list[dict]:
     kind, value = picker.random(), token(picker)
     if picker.random() < UNCLEAR_SHARE:
@@ -266,13 +298,16 @@ def draw(picker: random.Random) -> list[dict]:
 
 
 def build(draws: int, seed: int) -> list[dict]:
-    """The rows of 2026.12 and then the sentence pairs, so the earlier rows stay the same."""
+    """The rows of the first 2026.12 build and then the later pairs, so the earlier rows stay the same."""
     picker = random.Random(seed)
     rows = [made for _ in range(draws) for made in draw(picker)]
     for _ in range(int(draws * SENTENCE_SHARE)):
         rows += sentence_pair(picker, sentence_value(picker))
     for _ in range(int(draws * BARE_ID_SHARE)):
         rows += bare_id_rows(picker)
+    english = seeded("en_US", picker)
+    for _ in range(int(draws * CODE_SHARE)):
+        rows += code_rows(picker, english)
     picker.shuffle(rows)
     return rows
 

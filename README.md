@@ -4,10 +4,10 @@ A 35M-parameter token tagger that finds personal data and secrets in English, Si
 
 This repository holds the code and the recipe that train it. The model, its card and the release data are on Hugging Face:
 
-- Model: [CJHwong/seatbelt-pii-tagger](https://huggingface.co/CJHwong/seatbelt-pii-tagger), release `2026.12.1`
+- Model: [CJHwong/seatbelt-pii-tagger](https://huggingface.co/CJHwong/seatbelt-pii-tagger), release `2026.12`
 - Release data: [CJHwong/seatbelt-pii-tagger-data](https://huggingface.co/datasets/CJHwong/seatbelt-pii-tagger-data), the in-house synthetic sets and the public names lists
 
-[docs/model_card.md](docs/model_card.md) gives the labels and the results. [docs/release_2026.12.1.md](docs/release_2026.12.1.md) says what changed and what got worse, and [docs/release_2026.12.md](docs/release_2026.12.md) covers the release before it. [docs/technical_report.md](docs/technical_report.md) describes the method and holds the 2026.10 results.
+[docs/model_card.md](docs/model_card.md) gives the labels and the results. [docs/release_2026.12.md](docs/release_2026.12.md) says what changed and what got worse. [docs/technical_report.md](docs/technical_report.md) describes the method and holds the 2026.10 results.
 
 ## Reproduce the release
 
@@ -24,7 +24,7 @@ Training uses Apple MPS (Metal Performance Shaders) when present, else the CPU. 
 
 ## Before a release
 
-Run `experiments/judge/sentence_test.py` against the last release. It tests secrets in plain sentences, which no other set holds. 2026.12 shipped with a loss that only this test shows.
+Run `experiments/judge/sentence_test.py` against the last release. It tests secrets in plain sentences, which no other set holds. The first build of 2026.12 shipped with a loss that only this test shows.
 
 ## What a public run cannot match
 

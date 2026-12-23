@@ -7,7 +7,7 @@
 usage: uv run --script shift_labels.py RUN NEW_RUN TYPE=SHIFT [TYPE=SHIFT ...]
 
 A shift adds to the bias of the type's four tags, so it moves recall and false alarms of that
-type together and leaves every other weight alone. The 2026.12 release uses person=-0.4771
+type together and leaves every other weight alone. The first build of 2026.12 used person=-0.4771
 and username=-0.8403. They were fitted on private windows, so that the run flags about as
 many names as 2026.10; the username value was then raised by 2 on purpose (it was -2.8403).
 """

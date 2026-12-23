@@ -217,6 +217,17 @@ def read_sentence_contrast() -> Iterator[dict]:
             yield {"text": row["text"], "spans": row["spans"], "language": None, "script": row["script"]}
 
 
+def read_code_contrast() -> Iterator[dict]:
+    """Code with short passwords, look-alikes that hold none, and Chinese names in chat (scripts/code_contrast.py)."""
+    path = DATA / "synthetic/code_contrast/train.jsonl"
+    if not path.exists():
+        return
+    with open(path, encoding="utf-8") as handle:
+        for line in handle:
+            row = json.loads(line)
+            yield {"text": row["text"], "spans": row["spans"], "language": None, "script": row["script"]}
+
+
 def read_wiki_negatives_no_person() -> Iterator[dict]:
     """The same paragraphs without the ones flagged as person. Public and private names look alike."""
     with open(DATA / "wikimedia/wiki_negatives/train.jsonl", encoding="utf-8") as handle:
@@ -240,6 +251,7 @@ READERS = {
     "synthetic/digit-contrast": read_digit_contrast,
     "synthetic/field-contrast": read_field_contrast,
     "synthetic/sentence-contrast": read_sentence_contrast,
+    "synthetic/code-contrast": read_code_contrast,
     "wikimedia/wiki-negatives": read_wiki_negatives,
     "wikimedia/wiki-negatives-no-person": read_wiki_negatives_no_person,
 }

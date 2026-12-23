@@ -14,11 +14,11 @@ datasets:
 - CJHwong/seatbelt-pii-tagger-data
 ---
 
-# seatbelt-pii-tagger 2026.12.1: English, Simplified Chinese and Traditional Chinese
+# seatbelt-pii-tagger 2026.12: English, Simplified Chinese and Traditional Chinese
 
 A 35M-parameter token tagger that finds personal data and secrets in text. PII means personally identifiable information. It reads English, Simplified Chinese (zh-Hans) and Traditional Chinese (zh-Hant). It targets developer text: prompts, agent replies, tool calls and tool output from coding agents. The shipped files are an int8 ONNX (Open Neural Network Exchange) graph of 35.6 MB that runs on the CPU, and an fp16 Core ML package of 69 MB that runs on the Apple Neural Engine. A second small model, the judge, ships beside it as `judge.int8.onnx`.
 
-**New in 2026.12.1:** the release finds secrets in plain sentences again, such as "I pasted X into the chat". 2026.12 missed many of them: it found 82% on a blind test, against 93% for 2026.10 and 94% for this release (higher is better). It flags 11% of harmless IDs there, against 75% for 2026.10 and 32% for 2026.12 (lower is better). **What got worse:** it finds slightly fewer secrets in code than 2026.12, and fewer names than 2026.10. Use it in place of 2026.12. [Release notes](https://github.com/CJHwong/seatbelt-pii-tagger/blob/main/docs/release_2026.12.1.md) compare the three releases. Revisions `2026.10` and `2026.12` stay available.
+**New in 2026.12:** the release finds more short passwords in code (59% against 47% for 2026.10 on a blind test, higher is better). It flags far fewer harmless IDs in sentences (19% against 77%, lower is better). It stays level with 2026.10 on names, phones and addresses. **What got worse:** 18% more flags on Chinese news text, and a loss of 0.005 F1 or less on tw_bench and zh_bench. The [release notes](https://github.com/CJHwong/seatbelt-pii-tagger/blob/main/docs/release_2026.12.md) hold the full comparison. This build replaces the first build of 2026.12 and the one named 2026.12.1. Revision `2026.10` stays available.
 
 The [technical report](https://github.com/CJHwong/seatbelt-pii-tagger/blob/main/docs/technical_report.md) holds the method and the 2026.10 results. [tables.md](https://github.com/CJHwong/seatbelt-pii-tagger/blob/main/experiments/compare/runs/tables.md) holds every score of this release. The [code](https://github.com/CJHwong/seatbelt-pii-tagger) rebuilds the model with `reproduce.sh`.
 
@@ -71,7 +71,7 @@ bash hooks-pii/hook/run-server.sh tagger --port 9123
 The server picks the network's runtime by itself:
 
 - On Apple Silicon, it runs `model.mlpackage` on the Neural Engine. The package is fp16 and pads each window to 64, 128, 256 or 512 tokens. A window takes 0.4 ms at the median, against 1.4 ms for the int8 graph on the CPU (Apple M5 Pro, 400 benchmark windows, lower is better). Its spans match the PyTorch fp32 network's on all but 93 of 33,479 comparison rows (both measured on 2026.10, which has the same network shape).
-- The judge, `judge.int8.onnx`, always runs on the CPU, at about 3 ms per value. Without the file, the hook runs as before. agent-seatbelt reads it from v1.2.4, and v1.2.5 is the first version made for this release.
+- The judge, `judge.int8.onnx`, always runs on the CPU, at about 3 ms per value. Without the file, the hook runs as before. agent-seatbelt reads it from v1.2.4, and v1.2.6 is the first version made for this release.
 - Elsewhere, or when Core ML fails to load, it runs `model.int8.onnx` on the CPU. Set `PII_TAGGER_FP32=1` to run `model.onnx` instead.
 
 To run your own export, set `PII_TAGGER_DIR` to a folder that holds the same files.
@@ -84,16 +84,16 @@ To run your own export, set `PII_TAGGER_DIR` to a folder that holds the same fil
 
 | set | made by | metric | raw | + chain and judge | OpenAI Privacy Filter | Redact model | Redact hook | NVIDIA GLiNER-PII |
 |---|---|---|---|---|---|---|---|---|
-| tw_bench | public | typed F1 (higher is better) | **0.845** | 0.844 | 0.684 | 0.336 | 0.376 | 0.593 |
-| zh_bench | public | any overlap F1 (higher is better) | **0.999** | **0.999** | 0.937 | 0.717 | 0.717 | 0.596 |
-| CredData | public | typed F1 (higher is better) | 0.798 | **0.812** | 0.568 | 0.000 | 0.308 | 0.495 |
-| CredData | public | clean lines flagged, of 1,000 (lower is better) | 148 | 127 | 195 | **51** | 189 | 759 |
-| nemotron_test | public | typed F1 (higher is better) | **0.976** | 0.973 | 0.794 | 0.675 | 0.764 | 0.890 |
-| kiji_en | public | typed F1 (higher is better) | **0.861** | 0.858 | 0.823 | 0.619 | 0.643 | 0.805 |
-| Secrets suite, 4 sets | 3 ours, 1 public (CredData) | mean typed F1 (higher is better) | 0.937 | **0.941** | 0.769 | 0.000 | 0.762 |  |
-| Our core suite, 8 sets | ours | mean typed F1 (higher is better) | 0.936 | **0.937** | 0.759 | 0.399 | 0.420 | 0.519 |
-| transcript_dev | ours, private data | F1 (higher is better) | 0.662 | **0.728** | 0.325 | 0.282 | 0.169 | 0.119 |
-| transcript_test | ours, private data | F1 (higher is better) | 0.739 | **0.766** | 0.414 | 0.321 | 0.187 | 0.167 |
+| tw_bench | public | typed F1 (higher is better) | 0.834 | **0.843** | 0.684 | 0.336 | 0.376 | 0.593 |
+| zh_bench | public | any overlap F1 (higher is better) | **1.000** | 0.993 | 0.937 | 0.717 | 0.717 | 0.596 |
+| CredData | public | typed F1 (higher is better) | 0.795 | **0.814** | 0.568 | 0.000 | 0.308 | 0.495 |
+| CredData | public | clean lines flagged, of 1,000 (lower is better) | 173 | 123 | 195 | **51** | 189 | 759 |
+| nemotron_test | public | typed F1 (higher is better) | **0.980** | 0.976 | 0.794 | 0.675 | 0.764 | 0.890 |
+| kiji_en | public | typed F1 (higher is better) | **0.862** | 0.856 | 0.823 | 0.619 | 0.643 | 0.805 |
+| Secrets suite, 4 sets | 3 ours, 1 public (CredData) | mean typed F1 (higher is better) | 0.938 | **0.947** | 0.769 | 0.000 | 0.762 |  |
+| Our core suite, 8 sets | ours | mean typed F1 (higher is better) | 0.941 | **0.944** | 0.759 | 0.399 | 0.420 | 0.519 |
+| transcript_dev | ours, private data | F1 (higher is better) | 0.701 | **0.752** | 0.325 | 0.282 | 0.169 | 0.119 |
+| transcript_test | ours, private data | F1 (higher is better) | 0.776 | **0.816** | 0.414 | 0.321 | 0.187 | 0.167 |
 
 What each column is:
 
@@ -114,16 +114,17 @@ What each metric is:
 - **F1 on the transcript sets**: judges decide. Precision is the share of flagged spans a judge called personal data. Recall is the share of real values a flagged span overlaps, whatever its type.
 - **Bold** marks the best value in a row.
 
-The transcript sets come from the author's own coding-agent sessions. Their scores are published, and their text is not. `tables.md` gives every set and one more baseline, the agent-seatbelt rules engine. CredData and transcript_dev steered choices for this release, so their scores are optimistic. nemotron_test shares a generator with a training source, so its score is likely optimistic.
+The transcript sets come from the author's own coding-agent sessions. Their scores are published, and their text is not. `tables.md` gives every set and one more baseline, the agent-seatbelt rules engine. I looked at these sets while I chose this release, so their scores are optimistic. The release notes give a test that steered nothing. nemotron_test shares a generator with a training source, so its score is likely optimistic.
 
 ## Limits
 
-- After the chain, person recall is low on sets whose gold marks public figures. For example, multinerd_en recall drops from 0.921 raw to 0.521 with the chain (higher is better). This follows the guideline.
-- The raw model flags public names in news text: 63.6 flags per 10k characters on wikinews_zhtw (lower is better). The chain brings it to 36.1.
-- Casual text is weak. Weibo person recall is 0.513 and WNUT-17 person recall is 0.438, both raw (higher is better).
-- Transcript recall is about 0.7: 0.661 raw and 0.702 with the chain on transcript_dev (higher is better). The transcript test set holds only 26 gold entities, so one entity moves recall by about 0.038.
-- Training is not deterministic on Apple MPS (Metal Performance Shaders). Copies of one recipe differ, and this model is one copy.
-- The judge can drop a real secret. The hook keeps a finding unless the judge gives it a chance below 0.05.
+- After the chain, person recall is low on sets whose gold marks public figures. For example, multinerd_en recall drops from 0.958 raw to 0.530 with the chain (higher is better). This follows the guideline.
+- The raw model flags public names in news text: 80.3 flags per 10k characters on wikinews_zhtw (lower is better). The chain brings it to 46.7, against 39.4 for 2026.10.
+- Casual text is weak. Weibo person recall is 0.531 and WNUT-17 person recall is 0.555, both raw (higher is better).
+- Transcript recall is about 0.75: 0.720 raw and 0.756 with the chain on transcript_dev (higher is better). The transcript test set holds only 26 gold entities, so one entity moves recall by about 0.038.
+- Training is not deterministic on Apple MPS (Metal Performance Shaders). Copies of one recipe differ. This model is the weighted mean of four copies.
+- Short passwords in code are weak: the release misses about 4 in 10.
+- The judge can drop a real secret. The hook keeps a finding unless the judge gives it a chance below 0.1.
 - No public data teaches the Taiwan-only types. Only templates teach them.
 
 ## Training data
@@ -138,10 +139,11 @@ The transcript sets come from the author's own coding-agent sessions. Their scor
 | Traditional Chinese templates | in-house synthetic | 182,509 |
 | secrets from regex rules | in-house synthetic | 58,757 |
 | social, developer-work and agent-session rows | in-house synthetic | 5,297 |
-| sentence_contrast rows | in-house synthetic, new in 2026.12.1 | 14,000 |
+| sentence_contrast rows | in-house synthetic, new in 2026.12 | 14,000 |
+| code_contrast rows | in-house synthetic, new in 2026.12 | 20,000 |
 | coding-agent transcript windows | in-house, private | 7,740 |
 
-The judge trains on 55,025 rows of its own, all made up by a script (`synthetic/secret_judge` in the data repository).
+The judge trains on 113,525 rows of its own, all made up by a script (`synthetic/secret_judge` in the data repository).
 
 The transcript windows come from the author's own coding-agent sessions, on personal and professional projects. LLM judges labelled them, and every judged personal value was replaced by a fake before training. The windows still hold real text, so they are private and not released.
 
