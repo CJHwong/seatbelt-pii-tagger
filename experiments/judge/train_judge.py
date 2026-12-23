@@ -7,7 +7,7 @@
 usage: uv run --script train_judge.py [NAME] [SEED]   -> build/NAME.pt (defaults: release 21)
 
 Run make_pairs.py first. It prints how many harmless values of pick.jsonl a cutoff removes
-when it keeps 98%, 99% and 99.5% of the secrets. The hook's cutoff is 0.1.
+when it keeps 98%, 99% and 99.5% of the secrets. The hook's cutoff is 0.05.
 """
 
 import json

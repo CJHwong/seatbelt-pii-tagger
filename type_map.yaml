@@ -401,6 +401,13 @@ datasets:
       username: username
       secret: secret
 
+  synthetic/sentence-contrast:  # scripts/sentence_contrast.py writes final types; identity map
+    include: true
+    languages: null
+    keep_chinese: true
+    labels:
+      secret: secret
+
   synthetic/digit-contrast:  # scripts/digit_contrast.py writes final types; identity map
     include: true
     languages: null

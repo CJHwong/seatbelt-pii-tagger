@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.12"
 # dependencies = [
-#     "torch>=2.2,<3", "transformers>=4.40,<6", "tokenizers>=0.15", "sentencepiece", "protobuf",
+#     "torch==2.7.0", "transformers>=4.40,<6", "tokenizers>=0.15", "sentencepiece", "protobuf",
 #     "numpy", "pyyaml", "pyarrow", "coremltools>=8",
 # ]
 # ///

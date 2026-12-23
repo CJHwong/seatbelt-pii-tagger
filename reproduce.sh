@@ -14,7 +14,7 @@ cd "$(dirname "$0")"
 ROOT=$PWD
 STEPS=${TRAIN_STEPS:-10000}
 DATA_REPO=CJHwong/seatbelt-pii-tagger-data
-DATA_REVISION=2026.12
+DATA_REVISION=2026.12.1
 
 echo "== 1. public datasets and external sources"
 uv run scripts/fetch_data.py
@@ -38,14 +38,15 @@ uv run scripts/build_training_set.py
 (cd experiments/vocab_prune && uv run --script build_pruned.py --corpus prepared --split-punctuation \
   --extra-corpus ../../data/wikimedia/wiki_traditional/texts.jsonl --out build-split-tw)
 
-echo "== 5. train $STEPS steps, then the release's shifts on two types"
-(cd experiments/first_run && uv run --script train.py train trained "$STEPS" \
-  --lr 4.2e-4 --batch 64 --bf16 --build build-split-tw --seed 99 --probe-steps 1000 \
+echo "== 5. train $STEPS steps"
+# The contrast rows of 2026.12 stay out: the copy trained with them found fewer secrets in public code.
+(cd experiments/first_run && uv run --script train.py train release "$STEPS" \
+  --lr 4.2e-4 --batch 64 --bf16 --build build-split-tw --seed 7 --probe-steps 1000 \
   --cap synthetic/rule-secrets:zh-Hans:1250 \
+  --without synthetic/digit-contrast --without synthetic/field-contrast \
   --source-share synthetic/llm-social:0.1 --source-share synthetic/dev-transcripts:0.05 \
   --source-share synthetic/llm-devwork:0.03 --source-share synthetic/llm-agentwork:0.03 \
-  --source-share synthetic/digit-contrast:0.03 --source-share synthetic/field-contrast:0.03
-uv run --script shift_labels.py trained release person=-0.4771 username=-0.8403)
+  --source-share synthetic/sentence-contrast:0.04)
 
 echo "== 6. export, and the judge"
 (cd experiments/export && uv run --script export_onnx.py release)
