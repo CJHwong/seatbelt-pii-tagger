@@ -5,7 +5,7 @@ usage: HOOK_PYTHON experiments/judge/sentence_test.py HOOK_SERVER_DIR MODEL_DIR
 HOOK_SERVER_DIR is hooks-pii/server of an agent-seatbelt checkout, and HOOK_PYTHON the Python
 of the hook's tagger venv. blind_sentences.json was written apart from the training sentences:
 120 where nothing names a private value, and 120 where a word says the value is a harmless ID.
-2026.12 lost 1 secret in 8 against 2026.10 here, and no other set showed it.
+The first build of 2026.12 lost 1 secret in 8 against 2026.10 here, and no other set showed it.
 """
 
 import json

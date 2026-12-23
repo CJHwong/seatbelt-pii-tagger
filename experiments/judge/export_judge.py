@@ -23,7 +23,7 @@ from onnxruntime.quantization import QuantType, quantize_dynamic
 
 HERE = Path(__file__).parent
 PICK = HERE.parents[1] / "data/synthetic/secret_judge/pick.jsonl"
-CUTOFF = 0.05  # KEEP_FROM in the hook's detectors/secret_judge.py
+CUTOFF = 0.1  # KEEP_FROM in the hook's detectors/secret_judge.py
 CHECKED, MAX_CHANGED = 1000, 0.01
 
 

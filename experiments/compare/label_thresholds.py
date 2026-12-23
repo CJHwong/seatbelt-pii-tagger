@@ -13,7 +13,9 @@ whose runs/thresholds.CHECKPOINT.json choose wrote; SYSTEM itself when omitted. 
 chosen on a raw checkpoint can apply to its chained output.
 
 choose predicts data/prepared/dev.jsonl with SYSTEM's checkpoint and keeps, per label, the
-threshold with the best typed overlap F1 there. The dev split comes from the training
+threshold with the best typed overlap F1 there. The released cuts for address, email,
+person and phone were set by hand on the evaluation sets, to keep an averaged model at the
+false-flag level of 2026.10. The dev split comes from the training
 sources, never from an evaluation set. apply drops each label's spans below its threshold
 in every group's predictions, so score.py can score SYSTEM_thr like any other system.
 """

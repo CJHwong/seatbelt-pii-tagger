@@ -14,7 +14,7 @@ cd "$(dirname "$0")"
 ROOT=$PWD
 STEPS=${TRAIN_STEPS:-10000}
 DATA_REPO=CJHwong/seatbelt-pii-tagger-data
-DATA_REVISION=2026.12.1
+DATA_REVISION=2026.12
 
 echo "== 1. public datasets and external sources"
 uv run scripts/fetch_data.py
@@ -38,15 +38,21 @@ uv run scripts/build_training_set.py
 (cd experiments/vocab_prune && uv run --script build_pruned.py --corpus prepared --split-punctuation \
   --extra-corpus ../../data/wikimedia/wiki_traditional/texts.jsonl --out build-split-tw)
 
-echo "== 5. train $STEPS steps"
-# The contrast rows of 2026.12 stay out: the copy trained with them found fewer secrets in public code.
-(cd experiments/first_run && uv run --script train.py train release "$STEPS" \
-  --lr 4.2e-4 --batch 64 --bf16 --build build-split-tw --seed 7 --probe-steps 1000 \
-  --cap synthetic/rule-secrets:zh-Hans:1250 \
-  --without synthetic/digit-contrast --without synthetic/field-contrast \
-  --source-share synthetic/llm-social:0.1 --source-share synthetic/dev-transcripts:0.05 \
-  --source-share synthetic/llm-devwork:0.03 --source-share synthetic/llm-agentwork:0.03 \
-  --source-share synthetic/sentence-contrast:0.04)
+echo "== 5. train four copies of $STEPS steps and average them"
+# digit-contrast and field-contrast stay out: copies trained with them found fewer secrets in code.
+COMMON=(--lr 4.2e-4 --batch 64 --bf16 --build build-split-tw --probe-steps 1000
+  --cap synthetic/rule-secrets:zh-Hans:1250
+  --without synthetic/digit-contrast --without synthetic/field-contrast
+  --source-share synthetic/llm-social:0.1 --source-share synthetic/dev-transcripts:0.05
+  --source-share synthetic/llm-devwork:0.03 --source-share synthetic/llm-agentwork:0.03)
+(cd experiments/first_run
+uv run --script train.py train base "$STEPS" "${COMMON[@]}" --seed 7 \
+  --without synthetic/sentence-contrast --without synthetic/code-contrast
+for seed in 7 99 21; do
+  uv run --script train.py train "contrast_$seed" "$STEPS" "${COMMON[@]}" --seed "$seed" \
+    --source-share synthetic/sentence-contrast:0.04 --source-share synthetic/code-contrast:0.045
+done
+uv run --script average.py release base=9 contrast_7=1 contrast_99=1 contrast_21=1)
 
 echo "== 6. export, and the judge"
 (cd experiments/export && uv run --script export_onnx.py release)
@@ -54,7 +60,7 @@ echo "== 6. export, and the judge"
 if [ "$(uname -sm)" = "Darwin arm64" ]; then
   (cd experiments/export && uv run --script export_coreml.py release)
 fi
-python3 experiments/judge/make_pairs.py  # writes the same rows the release data holds
+uv run --script experiments/judge/make_pairs.py  # writes the same rows the release data holds
 (cd experiments/judge && uv run --script train_judge.py release 21 && uv run --script export_judge.py release)
 cp experiments/judge/build/release/judge.int8.onnx experiments/export/build/release/
 

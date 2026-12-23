@@ -27,7 +27,7 @@ from tokenizers import Tokenizer
 from compare_lib import overlaps
 from predict import GROUPS, run_dir
 
-KEEP_FROM = 0.05
+KEEP_FROM = 0.1
 BEFORE_CHARS, AFTER_CHARS, VALUE_CHARS = 300, 200, 400
 MAX_TOKENS, MAX_JUDGED = 512, 32
 

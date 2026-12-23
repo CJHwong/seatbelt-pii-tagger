@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["rstr>=3.2"]
+# dependencies = ["rstr>=3.2,<4"]
 # ///
 """Generate secret training rows in code-shaped text, with provider values the rules certify.
 

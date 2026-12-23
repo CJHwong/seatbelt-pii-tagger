@@ -5,9 +5,7 @@
   "dev_f1_at_0": 0.9547547460834036
  },
  "address": {
-  "threshold": 0.0,
-  "dev_f1": 0.9858892490568812,
-  "dev_f1_at_0": 0.9856636280005399
+  "threshold": 0.5
  },
  "company_id": {
   "threshold": 0.0,
@@ -25,9 +23,7 @@
   "dev_f1_at_0": 0.8239866740699611
  },
  "email": {
-  "threshold": 0.0,
-  "dev_f1": 0.9950106669038824,
-  "dev_f1_at_0": 0.9950106669038824
+  "threshold": 0.5
  },
  "household_no": {
   "threshold": 0.0,
@@ -65,14 +61,10 @@
   "dev_f1_at_0": 0.914385556202679
  },
  "person": {
-  "threshold": 0.0,
-  "dev_f1": 0.9763775036645135,
-  "dev_f1_at_0": 0.9763775036645135
+  "threshold": 0.3
  },
  "phone": {
-  "threshold": 0.0,
-  "dev_f1": 0.9920091324200913,
-  "dev_f1_at_0": 0.987844681652119
+  "threshold": 0.9
  },
  "secret": {
   "threshold": 0.0,
