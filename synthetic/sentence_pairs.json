@@ -1,0 +1,2797 @@
+[
+ {
+  "bare": "hey can you resend {v}? my laptop ate it",
+  "named": "hey can you resend request ID {v}? my laptop ate it",
+  "script": "latin"
+ },
+ {
+  "bare": "Mum, I wrote {v} on the back of the gas bill, don't bin it.",
+  "named": "Mum, I wrote order number {v} on the back of the gas bill, don't bin it.",
+  "script": "latin"
+ },
+ {
+  "bare": "ok so {v} is the one that actually works, ignore the earlier two",
+  "named": "ok so commit {v} is the one that actually works, ignore the earlier two",
+  "script": "latin"
+ },
+ {
+  "bare": "Did you ever get {v} off the old phone?",
+  "named": "Did you ever get the file name {v} off the old phone?",
+  "script": "latin"
+ },
+ {
+  "bare": "pasting it here before I forget: {v}",
+  "named": "pasting the trace ID here before I forget: {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "{v}\nthat's the one, shout if it bounces",
+  "named": "{v}\nthat's the build number, shout if it bounces",
+  "script": "latin"
+ },
+ {
+  "bare": "Please don't forward `{v}` to the whole team again.",
+  "named": "Please don't forward artifact `{v}` to the whole team again.",
+  "script": "latin"
+ },
+ {
+  "bare": "I think the intern still has {v} saved in her notes app, can we sort that today?",
+  "named": "I think the intern still has document ID {v} saved in her notes app, can we sort that today?",
+  "script": "latin"
+ },
+ {
+  "bare": "try {v}",
+  "named": "try deployment {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "lol I just sent {v} to the wrong Dave",
+  "named": "lol I just sent session replay {v} to the wrong Dave",
+  "script": "latin"
+ },
+ {
+  "bare": "Grandad, the thing for the telly is {v}, I've stuck it on the fridge too.",
+  "named": "Grandad, the order reference for the telly is {v}, I've stuck it on the fridge too.",
+  "script": "latin"
+ },
+ {
+  "bare": "Can we swap {v} out before Friday? Too many people have seen it.",
+  "named": "Can we swap thread {v} out before Friday? Too many people have seen it.",
+  "script": "latin"
+ },
+ {
+  "bare": "the customer read me \"{v}\" over the phone, does that match what you've got?",
+  "named": "the customer read me ticket number \"{v}\" over the phone, does that match what you've got?",
+  "script": "latin"
+ },
+ {
+  "bare": "Found an old sticky note under the keyboard with {v} on it. Yours?",
+  "named": "Found an old sticky note under the keyboard with invoice number {v} on it. Yours?",
+  "script": "latin"
+ },
+ {
+  "bare": "it was {v} last week but apparently not anymore??",
+  "named": "the cache entry was {v} last week but apparently not anymore??",
+  "script": "latin"
+ },
+ {
+  "bare": "Dropping {v} in the DM so it's not floating in the group chat.",
+  "named": "Dropping checksum {v} in the DM so it's not floating in the group chat.",
+  "script": "latin"
+ },
+ {
+  "bare": "quick one: is {v} still live or did we kill it after the migration",
+  "named": "quick one: is deployment {v} still live or did we kill it after the migration",
+  "script": "latin"
+ },
+ {
+  "bare": "Sorry to nag, but {v} needs to go somewhere safer than your desktop.",
+  "named": "Sorry to nag, but the artifact {v} needs to go somewhere safer than your desktop.",
+  "script": "latin"
+ },
+ {
+  "bare": "who else has ({v}) apart from me and Sam?",
+  "named": "who else has the pull request head ({v}) apart from me and Sam?",
+  "script": "latin"
+ },
+ {
+  "bare": "yeah use {v}, same as before",
+  "named": "yeah use image digest {v}, same as before",
+  "script": "latin"
+ },
+ {
+  "bare": "I've lost {v}. Completely. Checked my email, the drawer, the shared drive, nothing.",
+  "named": "I've lost the booking reference {v}. Completely. Checked my email, the drawer, the shared drive, nothing.",
+  "script": "latin"
+ },
+ {
+  "bare": "Morning! When you're in, could you test {v} on the staging box and tell me what it says?",
+  "named": "Morning! When you're in, could you test release tag {v} on the staging box and tell me what it says?",
+  "script": "latin"
+ },
+ {
+  "bare": "note to self, {v}, deal with it after lunch",
+  "named": "note to self, job ID {v}, deal with it after lunch",
+  "script": "latin"
+ },
+ {
+  "bare": "She says [{v}] stopped working around 3pm.",
+  "named": "She says the webinar link ID [{v}] stopped working around 3pm.",
+  "script": "latin"
+ },
+ {
+  "bare": "Don't read {v} out loud in the open office please",
+  "named": "Don't read case number {v} out loud in the open office please",
+  "script": "latin"
+ },
+ {
+  "bare": "my bad, the one I gave you was stale. new one:\n{v}",
+  "named": "my bad, the commit I gave you was stale. new one:\n{v}",
+  "script": "latin"
+ },
+ {
+  "bare": "Love, can you text me {v}? I'm standing at the counter.",
+  "named": "Love, can you text me the parcel tracking number {v}? I'm standing at the counter.",
+  "script": "latin"
+ },
+ {
+  "bare": "{v} <- is this the old one or the new one",
+  "named": "{v} <- is this the old build or the new one",
+  "script": "latin"
+ },
+ {
+  "bare": "We should not be keeping {v} in a spreadsheet, honestly.",
+  "named": "We should not be keeping correlation ID {v} in a spreadsheet, honestly.",
+  "script": "latin"
+ },
+ {
+  "bare": "when you get a sec, paste {v} into the config and restart it",
+  "named": "when you get a sec, paste snapshot ID {v} into the config and restart it",
+  "script": "latin"
+ },
+ {
+  "bare": "Heads up, I've revoked {v}.",
+  "named": "Heads up, I've archived thread {v}.",
+  "script": "latin"
+ },
+ {
+  "bare": "is it just me or does {v} look like it got cut off halfway",
+  "named": "is it just me or does the file hash {v} look like it got cut off halfway",
+  "script": "latin"
+ },
+ {
+  "bare": "Ta. Got {v} now, all sorted.",
+  "named": "Ta. Got the reservation number {v} now, all sorted.",
+  "script": "latin"
+ },
+ {
+  "bare": "if anyone asks, {v} belongs to the warehouse tablet, not to me",
+  "named": "if anyone asks, asset tag {v} belongs to the warehouse tablet, not to me",
+  "script": "latin"
+ },
+ {
+  "bare": "Can you double-check you didn't screenshot {v} in that deck?",
+  "named": "Can you double-check you didn't screenshot run ID {v} in that deck?",
+  "script": "latin"
+ },
+ {
+  "bare": "handover: {v} is in the vault, everything else is in the doc",
+  "named": "handover: artifact {v} is in the vault, everything else is in the doc",
+  "script": "latin"
+ },
+ {
+  "bare": "ugh the portal keeps rejecting {v} and I've typed it six times",
+  "named": "ugh the portal keeps rejecting policy number {v} and I've typed it six times",
+  "script": "latin"
+ },
+ {
+  "bare": "Dad's one is {v} btw, in case the bank rings him again",
+  "named": "Dad's claim number is {v} btw, in case the bank rings him again",
+  "script": "latin"
+ },
+ {
+  "bare": "Before you leave on holiday, where did you put {v}?",
+  "named": "Before you leave on holiday, where did you put the manifest digest {v}?",
+  "script": "latin"
+ },
+ {
+  "bare": "sent {v} to your personal email, delete it once you've copied it",
+  "named": "sent the recording ID {v} to your personal email, delete it once you've copied it",
+  "script": "latin"
+ },
+ {
+  "bare": "the vendor wants us to move off {v} by end of month",
+  "named": "the vendor wants us to move off release {v} by end of month",
+  "script": "latin"
+ },
+ {
+  "bare": "psst. {v}. you didn't get it from me",
+  "named": "psst. changeset {v}. you didn't get it from me",
+  "script": "latin"
+ },
+ {
+  "bare": "Hi, I'm locked out and all I have is {v}. Is that any use to you?",
+  "named": "Hi, I'm locked out and all I have is error reference {v}. Is that any use to you?",
+  "script": "latin"
+ },
+ {
+  "bare": "replace whatever's there with {v}",
+  "named": "replace whatever cache entry is there with {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "I'd rather not say it on the call, check the chat for {v}.",
+  "named": "I'd rather not say it on the call, check the chat for incident number {v}.",
+  "script": "latin"
+ },
+ {
+  "bare": "hmm, `{v}` shows up in the logs in plain text. that's not great",
+  "named": "hmm, request ID `{v}` shows up in the logs in plain text. that's not great",
+  "script": "latin"
+ },
+ {
+  "bare": "Nan says the number on her card thing is {v}, can you help her tonight?",
+  "named": "Nan says the order number on her card thing is {v}, can you help her tonight?",
+  "script": "latin"
+ },
+ {
+  "bare": "we're still on {v} right? asking for a friend (the auditor)",
+  "named": "we're still on version hash {v} right? asking for a friend (the auditor)",
+  "script": "latin"
+ },
+ {
+  "bare": "Could whoever owns {v} please come and claim it before I delete it at five?",
+  "named": "Could whoever owns sandbox deployment {v} please come and claim it before I delete it at five?",
+  "script": "latin"
+ },
+ {
+  "bare": "copy {v} exactly, capital letters matter",
+  "named": "copy coupon reference {v} exactly, capital letters matter",
+  "script": "latin"
+ },
+ {
+  "bare": "Just rang support. They asked for {v} and I had no idea where to look.",
+  "named": "Just rang support. They asked for the ticket number {v} and I had no idea where to look.",
+  "script": "latin"
+ },
+ {
+  "bare": "u still got {v}?",
+  "named": "u still got that gist ID {v}?",
+  "script": "latin"
+ },
+ {
+  "bare": "Put {v} in the shared notes so the night shift can get in.",
+  "named": "Put handover thread {v} in the shared notes so the night shift can get in.",
+  "script": "latin"
+ },
+ {
+  "bare": "spent an hour on this and the problem was a trailing space after {v}",
+  "named": "spent an hour on this and the problem was a trailing space after build {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "Right, {v} is going in the bin as of tonight. Speak now if you still rely on it.",
+  "named": "Right, cache entry {v} is going in the bin as of tonight. Speak now if you still rely on it.",
+  "script": "latin"
+ },
+ {
+  "bare": "voice note transcript: um, so the thing is, {v}, and then a dash, no wait, that's it",
+  "named": "voice note transcript: um, so the tracking number is, {v}, and then a dash, no wait, that's it",
+  "script": "latin"
+ },
+ {
+  "bare": "can't find where {v} came from, did you generate it?",
+  "named": "can't find where artifact {v} came from, did you generate it?",
+  "script": "latin"
+ },
+ {
+  "bare": "Your {v} expires tomorrow, just so you know.",
+  "named": "Your preview deployment {v} expires tomorrow, just so you know.",
+  "script": "latin"
+ },
+ {
+  "bare": "scrub {v} from the recording before we share it pls",
+  "named": "scrub meeting ID {v} from the recording before we share it pls",
+  "script": "latin"
+ },
+ {
+  "bare": "I keep {v} in my wallet like a dinosaur",
+  "named": "I keep my library card number {v} in my wallet like a dinosaur",
+  "script": "latin"
+ },
+ {
+  "bare": "The new starter needs {v}. Are we OK to share it or should she get her own?",
+  "named": "The new starter needs document ID {v}. Are we OK to share it or should she get her own?",
+  "script": "latin"
+ },
+ {
+  "bare": "okay weird, {v} works on my machine but not on hers",
+  "named": "okay weird, commit {v} works on my machine but not on hers",
+  "script": "latin"
+ },
+ {
+  "bare": "Text me when you've got {v} safe.",
+  "named": "Text me when you've got confirmation number {v} safe.",
+  "script": "latin"
+ },
+ {
+  "bare": "\"{v}\" — is that a zero or the letter O near the end?",
+  "named": "shipment reference \"{v}\" — is that a zero or the letter O near the end?",
+  "script": "latin"
+ },
+ {
+  "bare": "honestly just hardcode {v} for the demo and we'll tidy up after",
+  "named": "honestly just hardcode dataset ID {v} for the demo and we'll tidy up after",
+  "script": "latin"
+ },
+ {
+  "bare": "Who pasted {v} into the public channel? Not cross, just need to know.",
+  "named": "Who pasted trace {v} into the public channel? Not cross, just need to know.",
+  "script": "latin"
+ },
+ {
+  "bare": "it's {v}. don't ask me to repeat it",
+  "named": "it's order number {v}. don't ask me to repeat it",
+  "script": "latin"
+ },
+ {
+  "bare": "Reminder for Monday: rotate {v}, tell finance, water the plant.",
+  "named": "Reminder for Monday: close out ticket {v}, tell finance, water the plant.",
+  "script": "latin"
+ },
+ {
+  "bare": "the caller gave {v} without me even asking, I've noted it on the account",
+  "named": "the caller gave reference number {v} without me even asking, I've noted it on the account",
+  "script": "latin"
+ },
+ {
+  "bare": "Where's {v} meant to go, the top box or the bottom one?",
+  "named": "Where's the invoice number {v} meant to go, the top box or the bottom one?",
+  "script": "latin"
+ },
+ {
+  "bare": "bro you left {v} on the whiteboard",
+  "named": "bro you left build number {v} on the whiteboard",
+  "script": "latin"
+ },
+ {
+  "bare": "I'll ring you with {v}, don't want it in writing.",
+  "named": "I'll ring you with the case reference {v}, don't want it in writing.",
+  "script": "latin"
+ },
+ {
+  "bare": "Using {v} from my old account, hope that's allowed",
+  "named": "Using the playlist ID {v} from my old account, hope that's allowed",
+  "script": "latin"
+ },
+ {
+  "bare": "after the reboot {v} just vanished from the env file",
+  "named": "after the reboot the image digest {v} just vanished from the env file",
+  "script": "latin"
+ },
+ {
+  "bare": "Is {v} the sort of thing I can email, or does it need to go the secure way?",
+  "named": "Is a docket number like {v} the sort of thing I can email, or does it need to go the secure way?",
+  "script": "latin"
+ },
+ {
+  "bare": "yep confirmed, {v}, closing this off",
+  "named": "yep confirmed, request {v}, closing this off",
+  "script": "latin"
+ },
+ {
+  "bare": "Sis, I need {v} for the streaming box, the kids are rioting.",
+  "named": "Sis, I need the device serial {v} for the streaming box, the kids are rioting.",
+  "script": "latin"
+ },
+ {
+  "bare": "Old one: dead. New one: {v}. Update your bookmarks.",
+  "named": "Old thread: dead. New thread: {v}. Update your bookmarks.",
+  "script": "latin"
+ },
+ {
+  "bare": "not sure I should have {v} tbh, someone added me to the wrong group",
+  "named": "not sure I should have workspace ID {v} tbh, someone added me to the wrong group",
+  "script": "latin"
+ },
+ {
+  "bare": "Run it again with {v} and see if the 401 goes away.",
+  "named": "Run it again with build {v} and see if the 401 goes away.",
+  "script": "latin"
+ },
+ {
+  "bare": "The auditors want to know who issued {v} and when.",
+  "named": "The auditors want to know who issued credit note {v} and when.",
+  "script": "latin"
+ },
+ {
+  "bare": "brb, copying {v} somewhere sensible",
+  "named": "brb, copying commit SHA {v} somewhere sensible",
+  "script": "latin"
+ },
+ {
+  "bare": "For the record, I never had {v}; you want Priya from the second floor team.",
+  "named": "For the record, I never had session replay {v}; you want Priya from the second floor team.",
+  "script": "latin"
+ },
+ {
+  "bare": "chuck {v} my way when you're free",
+  "named": "chuck artifact {v} my way when you're free",
+  "script": "latin"
+ },
+ {
+  "bare": "I accidentally committed {v}. How bad is that on a scale of one to resign?",
+  "named": "I accidentally committed the file name {v}. How bad is that on a scale of one to resign?",
+  "script": "latin"
+ },
+ {
+  "bare": "Keep {v} to yourself, yeah?",
+  "named": "Keep raffle ticket number {v} to yourself, yeah?",
+  "script": "latin"
+ },
+ {
+  "bare": "double checking before I hit send: `{v}`",
+  "named": "double checking the digest before I hit send: `{v}`",
+  "script": "latin"
+ },
+ {
+  "bare": "They've emailed {v} to all 40 of us. All forty.",
+  "named": "They've emailed calendar event ID {v} to all 40 of us. All forty.",
+  "script": "latin"
+ },
+ {
+  "bare": "can the chatbot see {v} if I paste it in? asking before I do",
+  "named": "can the chatbot see patch ID {v} if I paste it in? asking before I do",
+  "script": "latin"
+ },
+ {
+  "bare": "Your one from this morning, {v}, is giving me 'denied'.",
+  "named": "Your deployment from this morning, {v}, is giving me 'denied'.",
+  "script": "latin"
+ },
+ {
+  "bare": "stuck {v} in the tin with the spare batteries",
+  "named": "stuck the warranty registration number {v} in the tin with the spare batteries",
+  "script": "latin"
+ },
+ {
+  "bare": "Hiya, following up on {v} — did it ever get switched off?",
+  "named": "Hiya, following up on incident {v} — did it ever get switched off?",
+  "script": "latin"
+ },
+ {
+  "bare": "one sec, finding it...\n{v}\nthere",
+  "named": "one sec, finding the run ID...\n{v}\nthere",
+  "script": "latin"
+ },
+ {
+  "bare": "If I get hit by a bus, {v} is in the blue folder.",
+  "named": "If I get hit by a bus, the case file number {v} is in the blue folder.",
+  "script": "latin"
+ },
+ {
+  "bare": "the script is still pointing at {v} which I thought we retired in spring",
+  "named": "the script is still pointing at snapshot {v} which I thought we retired in spring",
+  "script": "latin"
+ },
+ {
+  "bare": "Ooh careful, {v} is visible on your screen share.",
+  "named": "Ooh careful, document {v} is visible on your screen share.",
+  "script": "latin"
+ },
+ {
+  "bare": "swap u: my {v} for your biscuit",
+  "named": "swap u: my raffle stub {v} for your biscuit",
+  "script": "latin"
+ },
+ {
+  "bare": "Please verify {v} with the client by phone, not by replying to that email.",
+  "named": "Please verify purchase order {v} with the client by phone, not by replying to that email.",
+  "script": "latin"
+ },
+ {
+  "bare": "did {v} come through ok",
+  "named": "did upload {v} come through ok",
+  "script": "latin"
+ },
+ {
+  "bare": "Honest question, why does the printer need {v}?",
+  "named": "Honest question, why does the printer need print job {v}?",
+  "script": "latin"
+ },
+ {
+  "bare": "I've put {v} in an envelope and given it to reception.",
+  "named": "I've put the locker booking number {v} in an envelope and given it to reception.",
+  "script": "latin"
+ },
+ {
+  "bare": "{v} (from the text they sent me just now)",
+  "named": "{v} (the delivery reference from the text they sent me just now)",
+  "script": "latin"
+ },
+ {
+  "bare": "new phone, so I need {v} set up again, any chance you can do it over lunch",
+  "named": "new phone, so I need subscription number {v} set up again, any chance you can do it over lunch",
+  "script": "latin"
+ },
+ {
+  "bare": "Kill {v}. Now please. Explain later.",
+  "named": "Kill job {v}. Now please. Explain later.",
+  "script": "latin"
+ },
+ {
+  "bare": "that {v} thing is back, same as tuesday",
+  "named": "that build {v} thing is back, same as tuesday",
+  "script": "latin"
+ },
+ {
+  "bare": "Can you make me another like {v} but just for read access?",
+  "named": "Can you make me another artifact like {v} but just for read access?",
+  "script": "latin"
+ },
+ {
+  "bare": "Wrote {v} on my hand, washed my hands, you can guess the rest",
+  "named": "Wrote the queue number {v} on my hand, washed my hands, you can guess the rest",
+  "script": "latin"
+ },
+ {
+  "bare": "From the handover chat: \"use {v} for the night run, never the other one\"",
+  "named": "From the handover chat: \"use release {v} for the night run, never the other one\"",
+  "script": "latin"
+ },
+ {
+  "bare": "what's {v} doing in the lunch order thread lmao",
+  "named": "what's commit {v} doing in the lunch order thread lmao",
+  "script": "latin"
+ },
+ {
+  "bare": "Apparently the agency still has {v}, three months after we ended the contract.",
+  "named": "Apparently the agency still has project ID {v}, three months after we ended the contract.",
+  "script": "latin"
+ },
+ {
+  "bare": "Is it safe to leave {v} in the ticket?",
+  "named": "Is it safe to leave trace ID {v} in the ticket?",
+  "script": "latin"
+ },
+ {
+  "bare": "auntie says she's typed in {v} and now it wants her to 'verify'. help",
+  "named": "auntie says she's typed in booking number {v} and now it wants her to 'verify'. help",
+  "script": "latin"
+ },
+ {
+  "bare": "Tried {v}, tried the previous one, tried turning it off and on.",
+  "named": "Tried deployment {v}, tried the previous one, tried turning it off and on.",
+  "script": "latin"
+ },
+ {
+  "bare": "added {v} to the pipeline settings, pls don't touch",
+  "named": "added cache entry {v} to the pipeline settings, pls don't touch",
+  "script": "latin"
+ },
+ {
+  "bare": "Ref our chat earlier, {v}.",
+  "named": "Ref our chat earlier, quote number {v}.",
+  "script": "latin"
+ },
+ {
+  "bare": "Before I wipe the old server: does anything still depend on {v}?",
+  "named": "Before I wipe the old server: does anything still depend on artifact {v}?",
+  "script": "latin"
+ },
+ {
+  "bare": "got a weird email quoting {v} back at me. should I worry?",
+  "named": "got a weird email quoting order {v} back at me. should I worry?",
+  "script": "latin"
+ },
+ {
+  "bare": "Cheers, {v} did the trick 🎉",
+  "named": "Cheers, pull request head {v} did the trick 🎉",
+  "script": "latin"
+ },
+ {
+  "bare": "You can have {v} until Thursday, after that I'm pulling it.",
+  "named": "You can have preview deployment {v} until Thursday, after that I'm pulling it.",
+  "script": "latin"
+ },
+ {
+  "bare": "shift note: {v} failed twice overnight, third go was fine",
+  "named": "shift note: batch job {v} failed twice overnight, third go was fine",
+  "script": "latin"
+ },
+ {
+  "bare": "Don't stress, I memorised {v}. Mostly.",
+  "named": "Don't stress, I memorised the flight booking reference {v}. Mostly.",
+  "script": "latin"
+ },
+ {
+  "bare": "scroll up to the message with the star, {v}, that's all you need",
+  "named": "scroll up to the message with the star, thread {v}, that's all you need",
+  "script": "latin"
+ },
+ {
+  "bare": "Could you read {v} back to me slowly?",
+  "named": "Could you read the return authorisation number {v} back to me slowly?",
+  "script": "latin"
+ },
+ {
+  "bare": "just realised {v} has been sitting in my clipboard all through that screen share",
+  "named": "just realised commit hash {v} has been sitting in my clipboard all through that screen share",
+  "script": "latin"
+ },
+ {
+  "bare": "New rule: nobody sends {v} over text. Looking at you, Uncle.",
+  "named": "New rule: nobody sends the gift order number {v} over text. Looking at you, Uncle.",
+  "script": "latin"
+ },
+ {
+  "bare": "`{v}` or nothing, the other ones are all dead",
+  "named": "build `{v}` or nothing, the other ones are all dead",
+  "script": "latin"
+ },
+ {
+  "bare": "I found {v} in a file called 'DO NOT SHARE' which I then shared. Sorry.",
+  "named": "I found document ID {v} in a file called 'DO NOT SHARE' which I then shared. Sorry.",
+  "script": "latin"
+ },
+ {
+  "bare": "Any idea whose {v} is? It's racking up charges.",
+  "named": "Any idea whose deployment {v} is? It's racking up charges.",
+  "script": "latin"
+ },
+ {
+  "bare": "ok I've changed it to {v}, tell the others",
+  "named": "ok I've changed the channel topic to thread {v}, tell the others",
+  "script": "latin"
+ },
+ {
+  "bare": "The man at the helpdesk took one look at {v} and said 'who gave you that'.",
+  "named": "The man at the helpdesk took one look at ticket {v} and said 'who gave you that'.",
+  "script": "latin"
+ },
+ {
+  "bare": "forwarding this from Jo: {v}",
+  "named": "forwarding this trace ID from Jo: {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "Need {v} by 4 or the payroll upload won't go.",
+  "named": "Need batch reference {v} by 4 or the payroll upload won't go.",
+  "script": "latin"
+ },
+ {
+  "bare": "was {v} meant to be in the readme? feels wrong",
+  "named": "was image digest {v} meant to be in the readme? feels wrong",
+  "script": "latin"
+ },
+ {
+  "bare": "Pop {v} into the form where it says 'other', then submit.",
+  "named": "Pop your membership number {v} into the form where it says 'other', then submit.",
+  "script": "latin"
+ },
+ {
+  "bare": "lemme know if {v} gets you in, I'm on the train with patchy signal",
+  "named": "lemme know if preview link {v} gets you in, I'm on the train with patchy signal",
+  "script": "latin"
+ },
+ {
+  "bare": "Weekend cover: {v}. Guard it with your life.",
+  "named": "Weekend cover thread: {v}. Guard it with your life.",
+  "script": "latin"
+ },
+ {
+  "bare": "the dog chewed the letter but I can still make out {v}",
+  "named": "the dog chewed the letter but I can still make out the parcel number {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "Per your message, I've stored {v} offline and deleted the email.",
+  "named": "Per your message, I've stored checksum {v} offline and deleted the email.",
+  "script": "latin"
+ },
+ {
+  "bare": "any reason {v} is different on prod?",
+  "named": "any reason the container digest {v} is different on prod?",
+  "script": "latin"
+ },
+ {
+  "bare": "Can't talk, in a meeting. It's {v}.",
+  "named": "Can't talk, in a meeting. The room booking number is {v}.",
+  "script": "latin"
+ },
+ {
+  "bare": "swapped laptops with Ken and now his {v} is on mine, awkward",
+  "named": "swapped laptops with Ken and now his downloaded artifact {v} is on mine, awkward",
+  "script": "latin"
+ },
+ {
+  "bare": "Gentle reminder that {v} was shared in a meeting with external guests, so please reissue it.",
+  "named": "Gentle reminder that document {v} was shared in a meeting with external guests, so please reissue it.",
+  "script": "latin"
+ },
+ {
+  "bare": "OMG it was {v} all along",
+  "named": "OMG it was commit {v} all along",
+  "script": "latin"
+ },
+ {
+  "bare": "Hang on to {v} for me till I'm back from the dentist",
+  "named": "Hang on to claim reference {v} for me till I'm back from the dentist",
+  "script": "latin"
+ },
+ {
+  "bare": "they asked me to confirm {v} and I said I'd call back, was that right?",
+  "named": "they asked me to confirm order number {v} and I said I'd call back, was that right?",
+  "script": "latin"
+ },
+ {
+  "bare": "I'm going to regenerate {v} at noon, save your work.",
+  "named": "I'm going to regenerate report {v} at noon, save your work.",
+  "script": "latin"
+ },
+ {
+  "bare": "step 3 on the wiki just says {v}. is that literal or an example?",
+  "named": "step 3 on the wiki just says build number {v}. is that literal or an example?",
+  "script": "latin"
+ },
+ {
+  "bare": "Left it for you: {v}",
+  "named": "Left the artifact for you: {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "Honestly if {v} leaks we're in for a long night",
+  "named": "Honestly if incident {v} reopens we're in for a long night",
+  "script": "latin"
+ },
+ {
+  "bare": "Could {v} be the reason the sync keeps failing?",
+  "named": "Could cache entry {v} be the reason the sync keeps failing?",
+  "script": "latin"
+ },
+ {
+  "bare": "mate the value you sent ({v}) has a line break in the middle",
+  "named": "mate the request ID you sent ({v}) has a line break in the middle",
+  "script": "latin"
+ },
+ {
+  "bare": "So the story is, {v} was set up by someone who left in 2023 and nobody has dared touch it since.",
+  "named": "So the story is, pipeline run {v} was set up by someone who left in 2023 and nobody has dared touch it since.",
+  "script": "latin"
+ },
+ {
+  "bare": "sharing {v} just this once, you owe me a coffee",
+  "named": "sharing the slide deck ID {v} just this once, you owe me a coffee",
+  "script": "latin"
+ },
+ {
+  "bare": "Mind if I borrow {v} for the afternoon?",
+  "named": "Mind if I borrow sandbox deployment {v} for the afternoon?",
+  "script": "latin"
+ },
+ {
+  "bare": "it says invalid. I used {v}. what am i doing wrong",
+  "named": "it says invalid. I used voucher reference {v}. what am i doing wrong",
+  "script": "latin"
+ },
+ {
+  "bare": "Attached nothing, it's short enough to type: {v}",
+  "named": "Attached nothing, the commit is short enough to type: {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "Somebody, anybody, please tell me we backed up {v}",
+  "named": "Somebody, anybody, please tell me we backed up artifact {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "{v} goes in the second field. Don't include the quotes.",
+  "named": "The tracking number {v} goes in the second field. Don't include the quotes.",
+  "script": "latin"
+ },
+ {
+  "bare": "we good to publish the notes with {v} in them?",
+  "named": "we good to publish the notes with trace {v} in them?",
+  "script": "latin"
+ },
+ {
+  "bare": "Hello! Sorry, me again. Is {v} something I'm supposed to keep?",
+  "named": "Hello! Sorry, me again. Is receipt number {v} something I'm supposed to keep?",
+  "script": "latin"
+ },
+ {
+  "bare": "lost signal, resending: {v}",
+  "named": "lost signal, resending the message ID: {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "Tell IT that {v} is compromised, my bag got nicked.",
+  "named": "Tell IT that asset tag {v} is missing, my bag got nicked.",
+  "script": "latin"
+ },
+ {
+  "bare": "I'll stick {v} in the calendar invite so we all have it",
+  "named": "I'll stick the conference booking number {v} in the calendar invite so we all have it",
+  "script": "latin"
+ },
+ {
+  "bare": "pls stop putting {v} in commit messages",
+  "named": "pls stop putting build ID {v} in commit messages",
+  "script": "latin"
+ },
+ {
+  "bare": "The one ending the same as yesterday's? No, today it's {v}.",
+  "named": "The deployment ending the same as yesterday's? No, today it's {v}.",
+  "script": "latin"
+ },
+ {
+  "bare": "used {v} to pull the export, took two minutes",
+  "named": "used export job {v} to pull the export, took two minutes",
+  "script": "latin"
+ },
+ {
+  "bare": "Heya, the client's asking us to prove {v} was never stored anywhere.",
+  "named": "Heya, the client's asking us to prove file name {v} was never stored anywhere.",
+  "script": "latin"
+ },
+ {
+  "bare": "look what turned up in the bin: {v}",
+  "named": "look what turned up in the bin, an old invoice number: {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "When the prompt appears, give it {v} and press enter twice.",
+  "named": "When the prompt appears, give it snapshot ID {v} and press enter twice.",
+  "script": "latin"
+ },
+ {
+  "bare": "my cousin needs {v} to finish the booking, ok to pass on?",
+  "named": "my cousin needs confirmation number {v} to finish the booking, ok to pass on?",
+  "script": "latin"
+ },
+ {
+  "bare": "FYI {v} now lives with the ops team, not with me",
+  "named": "FYI ticket {v} now lives with the ops team, not with me",
+  "script": "latin"
+ },
+ {
+  "bare": "wait. is {v} mine or yours",
+  "named": "wait. is pull request head {v} mine or yours",
+  "script": "latin"
+ },
+ {
+  "bare": "Over and out. Final value for today: {v}. Night all.",
+  "named": "Over and out. Final build for today: {v}. Night all.",
+  "script": "latin"
+ },
+ {
+  "bare": "Mind checking whether {v} still opens the reporting dashboard?",
+  "named": "Mind checking whether artifact {v} still opens the reporting dashboard?",
+  "script": "latin"
+ },
+ {
+  "bare": "Stop! Don't click it, just copy {v} by hand.",
+  "named": "Stop! Don't click it, just copy the case number {v} by hand.",
+  "script": "latin"
+ },
+ {
+  "bare": "According to the old chat history, {v} got us through last time.",
+  "named": "According to the old chat history, release {v} got us through last time.",
+  "script": "latin"
+ },
+ {
+  "bare": "ooh nearly forgot, {v}, you asked",
+  "named": "ooh nearly forgot, the recipe document ID {v}, you asked",
+  "script": "latin"
+ },
+ {
+  "bare": "The mobile app remembers {v} but I don't, is there any way to get it out?",
+  "named": "The mobile app remembers order {v} but I don't, is there any way to get it out?",
+  "script": "latin"
+ },
+ {
+  "bare": "putting {v} here temporarily, will delete in ten",
+  "named": "putting request ID {v} here temporarily, will delete in ten",
+  "script": "latin"
+ },
+ {
+  "bare": "Did the cleaner's app take {v} or did you have to make her a new one?",
+  "named": "Did the cleaner's app take booking {v} or did you have to make her a new one?",
+  "script": "latin"
+ },
+ {
+  "bare": "Support told me to \"keep {v} handy\" so here I am keeping it handy",
+  "named": "Support told me to \"keep ticket {v} handy\" so here I am keeping it handy",
+  "script": "latin"
+ },
+ {
+  "bare": "ping me before you touch {v}",
+  "named": "ping me before you touch deployment {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "Three people, three different answers. Mine says {v}.",
+  "named": "Three people, three different checksums. Mine says {v}.",
+  "script": "latin"
+ },
+ {
+  "bare": "I swear I only shared {v} with the one person",
+  "named": "I swear I only shared session replay {v} with the one person",
+  "script": "latin"
+ },
+ {
+  "bare": "Set the tablet up with {v} and then lock it in the cupboard.",
+  "named": "Set the tablet up with content bundle {v} and then lock it in the cupboard.",
+  "script": "latin"
+ },
+ {
+  "bare": "can you dig {v} out of the archive for the refund lady?",
+  "named": "can you dig order number {v} out of the archive for the refund lady?",
+  "script": "latin"
+ },
+ {
+  "bare": "Thanks for {v}. I've memorised it and eaten the paper.",
+  "named": "Thanks for the table booking number {v}. I've memorised it and eaten the paper.",
+  "script": "latin"
+ },
+ {
+  "bare": "not urgent but {v} has never been changed since we opened the account",
+  "named": "not urgent but dashboard ID {v} has never been changed since we opened the account",
+  "script": "latin"
+ },
+ {
+  "bare": "Deploy is blocked. Someone deleted {v} from the runner.",
+  "named": "Deploy is blocked. Someone deleted cache entry {v} from the runner.",
+  "script": "latin"
+ },
+ {
+  "bare": "just between us, the value's {v}",
+  "named": "just between us, the build number's {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "Write this down somewhere that isn't a napkin: {v}",
+  "named": "Write this order number down somewhere that isn't a napkin: {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "I typed {v} into the search bar by mistake, does that get logged anywhere?",
+  "named": "I typed commit {v} into the search bar by mistake, does that get logged anywhere?",
+  "script": "latin"
+ },
+ {
+  "bare": "Knock knock. You still awake? The landlord wants {v} tonight.",
+  "named": "Knock knock. You still awake? The landlord wants invoice {v} tonight.",
+  "script": "latin"
+ },
+ {
+  "bare": "In the van now, gate won't open with {v}, is there a newer one?",
+  "named": "In the van now, gate won't open with booking reference {v}, is there a newer one?",
+  "script": "latin"
+ },
+ {
+  "bare": "Teaching Dad to text. He has proudly sent me {v} four times.",
+  "named": "Teaching Dad to text. He has proudly sent me the parcel number {v} four times.",
+  "script": "latin"
+ },
+ {
+  "bare": "Patient on line two is quoting {v} and getting quite upset.",
+  "named": "Patient on line two is quoting appointment number {v} and getting quite upset.",
+  "script": "latin"
+ },
+ {
+  "bare": "We agreed nobody keeps a personal copy of {v}, remember?",
+  "named": "We agreed nobody keeps a personal copy of artifact {v}, remember?",
+  "script": "latin"
+ },
+ {
+  "bare": "Scribbled during the call: caller has {v}, wants a ring back Tuesday.",
+  "named": "Scribbled during the call: caller has case number {v}, wants a ring back Tuesday.",
+  "script": "latin"
+ },
+ {
+  "bare": "Unless you object, I'll hand {v} over to the night team and remove my own copy.",
+  "named": "Unless you object, I'll hand document {v} over to the night team and remove my own copy.",
+  "script": "latin"
+ },
+ {
+  "bare": "Rotate {v} before Friday.",
+  "named": "Rotate artifact {v} before Friday.",
+  "script": "latin"
+ },
+ {
+  "bare": "I moved {v} into the vault and deleted the copy from the README.",
+  "named": "I moved document ID {v} into the index and deleted the copy from the README.",
+  "script": "latin"
+ },
+ {
+  "bare": "`{v}` stopped working around 03:10, right after the nightly job.",
+  "named": "Deployment `{v}` stopped working around 03:10, right after the nightly job.",
+  "script": "latin"
+ },
+ {
+  "bare": "Ticket update: the customer pasted {v} into a public comment, please scrub it.",
+  "named": "Ticket update: the customer pasted order number {v} into a public comment, please scrub it.",
+  "script": "latin"
+ },
+ {
+  "bare": "$ export UPSTREAM={v}",
+  "named": "$ export UPSTREAM_BUILD={v}",
+  "script": "latin"
+ },
+ {
+  "bare": "We lost {v} when the old laptop was wiped.",
+  "named": "We lost cache entry {v} when the old laptop was wiped.",
+  "script": "latin"
+ },
+ {
+  "bare": "Can someone tell me whether {v} is still live?",
+  "named": "Can someone tell me whether session replay {v} is still live?",
+  "script": "latin"
+ },
+ {
+  "bare": "Step 4: paste {v} into the form and click Save.",
+  "named": "Step 4: paste the request ID {v} into the form and click Save.",
+  "script": "latin"
+ },
+ {
+  "bare": "fix: stop printing {v} in the startup banner",
+  "named": "fix: stop printing commit {v} in the startup banner",
+  "script": "latin"
+ },
+ {
+  "bare": "# TODO remove {v} once staging has its own",
+  "named": "# TODO remove fixture file {v} once staging has its own",
+  "script": "latin"
+ },
+ {
+  "bare": "Done. I wrote {v} to `.env.local` and left the rest of the file alone.",
+  "named": "Done. I wrote the deployment ID {v} to `.env.local` and left the rest of the file alone.",
+  "script": "latin"
+ },
+ {
+  "bare": "2026-11-02T04:12:09Z WARN retrying with {v} (attempt 3/5)",
+  "named": "2026-11-02T04:12:09Z WARN retrying with trace_id={v} (attempt 3/5)",
+  "script": "latin"
+ },
+ {
+  "bare": "Hi team, I accidentally forwarded {v} to the vendor list this morning.",
+  "named": "Hi team, I accidentally forwarded thread {v} to the vendor list this morning.",
+  "script": "latin"
+ },
+ {
+  "bare": "Revoke [{v}] and issue a replacement.",
+  "named": "Revoke artifact [{v}] and issue a replacement.",
+  "script": "latin"
+ },
+ {
+  "bare": "The smoke test passes when I supply \"{v}\" by hand.",
+  "named": "The smoke test passes when I supply the image digest \"{v}\" by hand.",
+  "script": "latin"
+ },
+ {
+  "bare": "Release note: the sample config no longer ships with {v}.",
+  "named": "Release note: the sample config no longer ships with checksum {v}.",
+  "script": "latin"
+ },
+ {
+  "bare": "{v} expires next Tuesday; whoever is on call should replace it.",
+  "named": "Cache entry {v} expires next Tuesday; whoever is on call should replace it.",
+  "script": "latin"
+ },
+ {
+  "bare": "Where do we keep {v} now that the shared drive is gone?",
+  "named": "Where do we keep the artifact {v} now that the shared drive is gone?",
+  "script": "latin"
+ },
+ {
+  "bare": "Incident timeline, 14:22: Dana-bot posted {v} in the #general mirror.",
+  "named": "Incident timeline, 14:22: the alert bot posted trace {v} in the #general mirror.",
+  "script": "latin"
+ },
+ {
+  "bare": "Before you run the migration, set this:\n{v}",
+  "named": "Before you run the migration, set this run ID:\n{v}",
+  "script": "latin"
+ },
+ {
+  "bare": "I could not reproduce the 401 until I swapped in {v}.",
+  "named": "I could not reproduce the 404 until I swapped in document {v}.",
+  "script": "latin"
+ },
+ {
+  "bare": "Never commit {v}. Not even to a private fork.",
+  "named": "Never amend commit {v}. Not even on a private fork.",
+  "script": "latin"
+ },
+ {
+  "bare": "git log shows {v} sitting in history since March.",
+  "named": "git log shows pull request head {v} sitting in history since March.",
+  "script": "latin"
+ },
+ {
+  "bare": "Ask the platform desk to reissue {v}; ours was on the stolen phone.",
+  "named": "Ask the platform desk to reissue order {v}; ours was on the stolen phone.",
+  "script": "latin"
+ },
+ {
+  "bare": "The CI variable still holds {v}, which is two rotations old.",
+  "named": "The CI variable still holds build number {v}, which is two releases old.",
+  "script": "latin"
+ },
+ {
+  "bare": "Please encrypt {v} before attaching it to the email.",
+  "named": "Please compress file {v} before attaching it to the email.",
+  "script": "latin"
+ },
+ {
+  "bare": "curl -H \"X-Custom: {v}\" https://api.internal.example/health",
+  "named": "curl -H \"X-Request-ID: {v}\" https://api.internal.example/health",
+  "script": "latin"
+ },
+ {
+  "bare": "Heads up, {v} is hardcoded on line 88.",
+  "named": "Heads up, the image digest {v} is hardcoded on line 88.",
+  "script": "latin"
+ },
+ {
+  "bare": "Updated the runbook: {v} now lives only on the bastion host.",
+  "named": "Updated the runbook: artifact {v} now lives only on the bastion host.",
+  "script": "latin"
+ },
+ {
+  "bare": "error: {v} rejected by remote (status 403)",
+  "named": "error: deployment {v} rejected by remote (status 403)",
+  "script": "latin"
+ },
+ {
+  "bare": "Who else has a copy of {v}?",
+  "named": "Who else has a copy of document {v}?",
+  "script": "latin"
+ },
+ {
+  "bare": "I rotated it. The new one is {v}, the old one dies at midnight.",
+  "named": "I rotated the replica. The new deployment is {v}, the old one dies at midnight.",
+  "script": "latin"
+ },
+ {
+  "bare": "Don't paste {v} into chat again, use the secure drop form.",
+  "named": "Don't paste the session replay {v} into chat again, use the upload form.",
+  "script": "latin"
+ },
+ {
+  "bare": "Acceptance criteria: the worker reads {v} from the environment, never from disk.",
+  "named": "Acceptance criteria: the worker reads the run ID {v} from the environment, never from disk.",
+  "script": "latin"
+ },
+ {
+  "bare": "my terminal history has {v} in it, how do I purge that?",
+  "named": "my terminal history has commit hash {v} in it, how do I purge that?",
+  "script": "latin"
+ },
+ {
+  "bare": "Verified against the sandbox using {v}; all twelve cases returned 200.",
+  "named": "Verified against the sandbox using order number {v}; all twelve cases returned 200.",
+  "script": "latin"
+ },
+ {
+  "bare": "Subject: urgent, {v} showed up in a paste site",
+  "named": "Subject: urgent, file name {v} showed up in a paste site",
+  "script": "latin"
+ },
+ {
+  "bare": "Store ({v}) somewhere safer than a sticky note.",
+  "named": "Store (ticket ID {v}) somewhere safer than a sticky note.",
+  "script": "latin"
+ },
+ {
+  "bare": "The intern needs {v} to finish onboarding.",
+  "named": "The intern needs training document {v} to finish onboarding.",
+  "script": "latin"
+ },
+ {
+  "bare": "chore: replace leaked {v} with a placeholder",
+  "named": "chore: replace stale digest {v} with a placeholder",
+  "script": "latin"
+ },
+ {
+  "bare": "After the failover, the standby still trusts {v}.",
+  "named": "After the failover, the standby still points at build {v}.",
+  "script": "latin"
+ },
+ {
+  "bare": "I did not log {v}; I masked it to the last four characters.",
+  "named": "I did not log the full trace ID {v}; I masked it to the last four characters.",
+  "script": "latin"
+ },
+ {
+  "bare": "Mailing {v} separately, as promised.",
+  "named": "Mailing invoice number {v} separately, as promised.",
+  "script": "latin"
+ },
+ {
+  "bare": "If the webhook fails, check that {v} matches on both sides.",
+  "named": "If the webhook fails, check that the delivery ID {v} matches on both sides.",
+  "script": "latin"
+ },
+ {
+  "bare": "Note to self: {v} is the one for production, not the other.",
+  "named": "Note to self: release tag {v} is the one for production, not the other.",
+  "script": "latin"
+ },
+ {
+  "bare": "[deploy] loaded {v} from mounted volume",
+  "named": "[deploy] loaded artifact {v} from mounted volume",
+  "script": "latin"
+ },
+ {
+  "bare": "Kill {v} immediately.",
+  "named": "Kill job ID {v} immediately.",
+  "script": "latin"
+ },
+ {
+  "bare": "The auditor wants to know who created {v} and when.",
+  "named": "The auditor wants to know who created change request {v} and when.",
+  "script": "latin"
+ },
+ {
+  "bare": "Screenshot in the wiki exposes {v}; crop it or blur it.",
+  "named": "Screenshot in the wiki exposes session replay {v}; crop it or blur it.",
+  "script": "latin"
+ },
+ {
+  "bare": "I tested `{v}` locally and it still grants write access.",
+  "named": "I tested pull request head `{v}` locally and it still grants write access.",
+  "script": "latin"
+ },
+ {
+  "bare": "Hand {v} to the night shift through the sealed channel, not email.",
+  "named": "Hand case number {v} to the night shift through the handoff channel, not email.",
+  "script": "latin"
+ },
+ {
+  "bare": "Looks like {v} ended up in the crash dump we sent upstream.",
+  "named": "Looks like request ID {v} ended up in the crash dump we sent upstream.",
+  "script": "latin"
+ },
+ {
+  "bare": "Workaround: export {v} manually, then restart the agent.",
+  "named": "Workaround: export workspace ID {v} manually, then restart the agent.",
+  "script": "latin"
+ },
+ {
+  "bare": "deleted {v} from the dashboard, nothing broke so far",
+  "named": "deleted deployment {v} from the dashboard, nothing broke so far",
+  "script": "latin"
+ },
+ {
+  "bare": "Why does the mobile build embed {v}? Anyone can unzip the package and read it.",
+  "named": "Why does the mobile build embed commit {v}? Anyone can unzip the package and read it.",
+  "script": "latin"
+ },
+ {
+  "bare": "Two services share {v}, so changing it means a coordinated restart.",
+  "named": "Two services share cache entry {v}, so changing it means a coordinated restart.",
+  "script": "latin"
+ },
+ {
+  "bare": "Reminder: {v} is for your eyes only.",
+  "named": "Reminder: draft document {v} is for your eyes only.",
+  "script": "latin"
+ },
+ {
+  "bare": "The script exited 1 because {v} was missing its final character.",
+  "named": "The script exited 1 because checksum {v} was missing its final character.",
+  "script": "latin"
+ },
+ {
+  "bare": "Please confirm you have destroyed your local copy of {v}.",
+  "named": "Please confirm you have destroyed your local copy of artifact {v}.",
+  "script": "latin"
+ },
+ {
+  "bare": "$ echo {v} | base64",
+  "named": "$ echo {v} | base64  # container image digest",
+  "script": "latin"
+ },
+ {
+  "bare": "Summary of what I changed: replaced {v} in three YAML files, ran the tests, nothing else.",
+  "named": "Summary of what I changed: replaced the build number {v} in three YAML files, ran the tests, nothing else.",
+  "script": "latin"
+ },
+ {
+  "bare": "Old value was {v}. Do not reuse it anywhere.",
+  "named": "Old version ID was {v}. Do not reuse it anywhere.",
+  "script": "latin"
+ },
+ {
+  "bare": "Is it me or did {v} get regenerated overnight?",
+  "named": "Is it me or did the snapshot {v} get regenerated overnight?",
+  "script": "latin"
+ },
+ {
+  "bare": "Add {v} to the scanner's blocklist so we catch it next time.",
+  "named": "Add checksum {v} to the scanner's ignore list so we skip it next time.",
+  "script": "latin"
+ },
+ {
+  "bare": "For the demo, borrow {v} from Ops and return it afterwards.",
+  "named": "For the demo, borrow loaner asset tag {v} from Ops and return it afterwards.",
+  "script": "latin"
+ },
+ {
+  "bare": "ansible output: changed=1, wrote {v} to /etc/app/conf.d",
+  "named": "ansible output: changed=1, wrote revision {v} to /etc/app/conf.d",
+  "script": "latin"
+ },
+ {
+  "bare": "Postmortem action item: move {v} out of the Dockerfile.",
+  "named": "Postmortem action item: move image digest {v} out of the Dockerfile.",
+  "script": "latin"
+ },
+ {
+  "bare": "She asked me to read {v} aloud on the call, which felt wrong.",
+  "named": "She asked me to read order number {v} aloud on the call, which felt odd.",
+  "script": "latin"
+ },
+ {
+  "bare": "{v} <- this is the thing that unlocks the export job",
+  "named": "{v} <- this is the dataset ID that the export job reads",
+  "script": "latin"
+ },
+ {
+  "bare": "Please sanitize the attachment; row 17 contains {v}.",
+  "named": "Please sanitize the attachment; row 17 contains tracking number {v}.",
+  "script": "latin"
+ },
+ {
+  "bare": "I stopped before using {v} because it points at production. Want me to proceed?",
+  "named": "I stopped before using deployment {v} because it points at production. Want me to proceed?",
+  "script": "latin"
+ },
+ {
+  "bare": "Keep {v} out of the screenshots for the release blog.",
+  "named": "Keep the artifact name {v} out of the screenshots for the release blog.",
+  "script": "latin"
+ },
+ {
+  "bare": "hotfix: read {v} from the config service instead of the repo",
+  "named": "hotfix: read build number {v} from the release metadata instead of the repo",
+  "script": "latin"
+ },
+ {
+  "bare": "The partner says our request with {v} was denied twice yesterday.",
+  "named": "The partner says our request with correlation ID {v} was denied twice yesterday.",
+  "script": "latin"
+ },
+ {
+  "bare": "Once QA signs off, swap {v} for the live one.",
+  "named": "Once QA signs off, swap preview deployment {v} for the live one.",
+  "script": "latin"
+ },
+ {
+  "bare": "Found an orphaned {v} in the legacy cron table; nobody claims it.",
+  "named": "Found an orphaned job ID {v} in the legacy cron table; nobody claims it.",
+  "script": "latin"
+ },
+ {
+  "bare": "Text me {v} when you land, I can't get in without it.",
+  "named": "Text me booking reference {v} when you land, I can't check in without it.",
+  "script": "latin"
+ },
+ {
+  "bare": "cat: {v}: copied to clipboard, clears in 45s",
+  "named": "cat: file name {v}: copied to clipboard, clears in 45s",
+  "script": "latin"
+ },
+ {
+  "bare": "WIP, do not merge: {v} is still inline for debugging",
+  "named": "WIP, do not merge: head commit {v} is still inline for debugging",
+  "script": "latin"
+ },
+ {
+  "bare": "Our mistake was assuming {v} had limited scope.",
+  "named": "Our mistake was assuming migration ID {v} had limited scope.",
+  "script": "latin"
+ },
+ {
+  "bare": "Update the Helm values with {v} and sync.",
+  "named": "Update the Helm values with image digest {v} and sync.",
+  "script": "latin"
+ },
+ {
+  "bare": "From the handover doc: {v} (renew quarterly)",
+  "named": "From the handover doc: contract number {v} (renew quarterly)",
+  "script": "latin"
+ },
+ {
+  "bare": "Can you decrypt the bundle with {v}? Mine gives a padding error.",
+  "named": "Can you unpack the bundle named {v}? Mine gives a padding error.",
+  "script": "latin"
+ },
+ {
+  "bare": "redis-cli GET returned {v} in plain text, which is bad.",
+  "named": "redis-cli GET returned cache entry {v} in plain text, which is expected.",
+  "script": "latin"
+ },
+ {
+  "bare": "I regenerated {v} after the contractor's offboarding.",
+  "named": "I regenerated report {v} after the contractor's offboarding.",
+  "script": "latin"
+ },
+ {
+  "bare": "Pairing notes: we reused {v} across environments, stop doing that.",
+  "named": "Pairing notes: we reused trace ID {v} across environments, stop doing that.",
+  "script": "latin"
+ },
+ {
+  "bare": "The bot quoted {v} back at the user in its reply!",
+  "named": "The bot quoted message ID {v} back at the user in its reply!",
+  "script": "latin"
+ },
+ {
+  "bare": "Set CLIENT_VALUE={v} in the systemd unit and reload.",
+  "named": "Set CLIENT_BUILD_ID={v} in the systemd unit and reload.",
+  "script": "latin"
+ },
+ {
+  "bare": "Legal asked us to invalidate {v} by end of day.",
+  "named": "Legal asked us to invalidate cache object {v} by end of day.",
+  "script": "latin"
+ },
+ {
+  "bare": "Nobody remembers what {v} opens, so leave it until we find out.",
+  "named": "Nobody remembers what ticket {v} covers, so leave it until we find out.",
+  "script": "latin"
+ },
+ {
+  "bare": "Attached is {v}, please treat it carefully.",
+  "named": "Attached is document {v}, please treat it carefully.",
+  "script": "latin"
+ },
+ {
+  "bare": "POST /v2/sync 200 in 41ms using={v}",
+  "named": "POST /v2/sync 200 in 41ms span_id={v}",
+  "script": "latin"
+ },
+ {
+  "bare": "Ran `./bootstrap.sh {v}` and the cluster came up healthy.",
+  "named": "Ran `./bootstrap.sh --revision {v}` and the cluster came up healthy.",
+  "script": "latin"
+ },
+ {
+  "bare": "Gentle nudge: {v} is still sitting in your gist.",
+  "named": "Gentle nudge: artifact {v} is still sitting in your gist.",
+  "script": "latin"
+ },
+ {
+  "bare": "The mock server accepts anything, but the real one only accepts {v}.",
+  "named": "The mock server accepts anything, but the real one only accepts order ID {v}.",
+  "script": "latin"
+ },
+ {
+  "bare": "Scrubbed {v} from the logs going back thirty days.",
+  "named": "Scrubbed session replay {v} from the logs going back thirty days.",
+  "script": "latin"
+ },
+ {
+  "bare": "Quick question before I close this: was {v} ever rotated?",
+  "named": "Quick question before I close this: was deployment {v} ever rolled back?",
+  "script": "latin"
+ },
+ {
+  "bare": "Printed copy of {v} goes in the safe, second shelf.",
+  "named": "Printed copy of purchase order {v} goes in the cabinet, second shelf.",
+  "script": "latin"
+ },
+ {
+  "bare": "known issue: the installer echoes {v} to stdout",
+  "named": "known issue: the installer echoes the package checksum {v} to stdout",
+  "script": "latin"
+ },
+ {
+  "bare": "I need {v} unblocked, the integration is down and customers are waiting.",
+  "named": "I need pull request {v} unblocked, the integration is down and customers are waiting.",
+  "script": "latin"
+ },
+ {
+  "bare": "Drop {v} into the second field.",
+  "named": "Drop the shipment number {v} into the second field.",
+  "script": "latin"
+ },
+ {
+  "bare": "Looking at the diff, {v} was added in plain sight in settings.py.",
+  "named": "Looking at the diff, schema version {v} was added in plain sight in settings.py.",
+  "script": "latin"
+ },
+ {
+  "bare": "Disable {v} now; we can investigate later.",
+  "named": "Disable scheduled run {v} now; we can investigate later.",
+  "script": "latin"
+ },
+ {
+  "bare": "The vendor emailed us {v} unencrypted, again.",
+  "named": "The vendor emailed us invoice ID {v} unencrypted, again.",
+  "script": "latin"
+ },
+ {
+  "bare": "Test fixture should not contain {v} even if it is expired.",
+  "named": "Test fixture should not contain commit SHA {v} even if it is outdated.",
+  "script": "latin"
+ },
+ {
+  "bare": "grep found {v} in node_modules of all places",
+  "named": "grep found asset hash {v} in node_modules of all places",
+  "script": "latin"
+ },
+ {
+  "bare": "Both of us typed {v} from the whiteboard and got the same denial.",
+  "named": "Both of us typed build number {v} from the whiteboard and got the same error.",
+  "script": "latin"
+ },
+ {
+  "bare": "Infra: please scope {v} down to read-only.",
+  "named": "Infra: please scope the query for dataset {v} down to read-only.",
+  "script": "latin"
+ },
+ {
+  "bare": "Forgot to mention, the backup job depends on {v}.",
+  "named": "Forgot to mention, the backup job depends on snapshot {v}.",
+  "script": "latin"
+ },
+ {
+  "bare": "Result: connection established with {v}, latency 12 ms.",
+  "named": "Result: connection established, connection ID {v}, latency 12 ms.",
+  "script": "latin"
+ },
+ {
+  "bare": "It's {v} - delete this message once you have it.",
+  "named": "It's request {v} - delete this message once you have it.",
+  "script": "latin"
+ },
+ {
+  "bare": "The alert fired because {v} was used from an unfamiliar region.",
+  "named": "The alert fired because artifact {v} was downloaded from an unfamiliar region.",
+  "script": "latin"
+ },
+ {
+  "bare": "Merged. Follow-up: {v} needs rotating since it was in the branch.",
+  "named": "Merged. Follow-up: commit {v} needs tagging since it was in the branch.",
+  "script": "latin"
+ },
+ {
+  "bare": "Do you want me to store {v} in the keychain or leave it in the shell profile?",
+  "named": "Do you want me to store run ID {v} in the notes file or leave it in the shell profile?",
+  "script": "latin"
+ },
+ {
+  "bare": "Loading {v}... ok",
+  "named": "Loading layer digest {v}... ok",
+  "script": "latin"
+ },
+ {
+  "bare": "To reproduce, sign the payload with {v} and send it to the staging endpoint.",
+  "named": "To reproduce, take the payload from event ID {v} and send it to the staging endpoint.",
+  "script": "latin"
+ },
+ {
+  "bare": "Never received {v}. Resend?",
+  "named": "Never received shipment {v}. Resend?",
+  "script": "latin"
+ },
+ {
+  "bare": "Our on-call binder still lists {v} under emergency access.",
+  "named": "Our on-call binder still lists document ID {v} under emergency access.",
+  "script": "latin"
+ },
+ {
+  "bare": "Marking resolved: {v} has been revoked and the history rewritten.",
+  "named": "Marking resolved: build {v} has been withdrawn and the history rewritten.",
+  "script": "latin"
+ },
+ {
+  "bare": "Seems {v} is cached by the proxy for a full hour after you change it.",
+  "named": "Seems response ETag {v} is cached by the proxy for a full hour after you change it.",
+  "script": "latin"
+ },
+ {
+  "bare": "Deploy blocked: {v} not accepted by registry.",
+  "named": "Deploy blocked: manifest digest {v} not accepted by registry.",
+  "script": "latin"
+ },
+ {
+  "bare": "psql -h db01 \"{v}\"",
+  "named": "psql -v batch_id=\"{v}\"",
+  "script": "latin"
+ },
+ {
+  "bare": "Please hold on to {v} until the handover meeting.",
+  "named": "Please hold on to case file {v} until the handover meeting.",
+  "script": "latin"
+ },
+ {
+  "bare": "I see {v} in the URL of that shared link. Was that intentional?",
+  "named": "I see page ID {v} in the URL of that shared link. Was that intentional?",
+  "script": "latin"
+ },
+ {
+  "bare": "Cannot SSH in; did someone change {v}?",
+  "named": "Cannot open the report; did someone change its file name {v}?",
+  "script": "latin"
+ },
+ {
+  "bare": "changelog: deprecated {v}, will be removed in 4.0",
+  "named": "changelog: deprecated endpoint revision {v}, will be removed in 4.0",
+  "script": "latin"
+ },
+ {
+  "bare": "Somebody left {v} on the meeting room screen.",
+  "named": "Somebody left thread {v} on the meeting room screen.",
+  "script": "latin"
+ },
+ {
+  "bare": "The sync tool asks for {v} every single launch.",
+  "named": "The sync tool asks for the workspace ID {v} every single launch.",
+  "script": "latin"
+ },
+ {
+  "bare": "I copied {v} from prod into my notes while debugging, deleting it now.",
+  "named": "I copied trace {v} from prod into my notes while debugging, deleting it now.",
+  "script": "latin"
+ },
+ {
+  "bare": "Under no circumstances should {v} reach the client bundle.",
+  "named": "Under no circumstances should draft build {v} reach the client bundle.",
+  "script": "latin"
+ },
+ {
+  "bare": "Is {v} safe to include in the support bundle?",
+  "named": "Is crash report ID {v} safe to include in the support bundle?",
+  "script": "latin"
+ },
+ {
+  "bare": "tmux pane 2 still shows {v}, clear it before screen sharing",
+  "named": "tmux pane 2 still shows commit {v}, clear it before screen sharing",
+  "script": "latin"
+ },
+ {
+  "bare": "Renewal done. {v} replaces the previous one as of today.",
+  "named": "Renewal done. Certificate serial {v} replaces the previous one as of today.",
+  "script": "latin"
+ },
+ {
+  "bare": "Treat {v} like cash.",
+  "named": "Treat voucher order {v} like cash.",
+  "script": "latin"
+ },
+ {
+  "bare": "The terraform plan wants to recreate {v}; I have not applied it.",
+  "named": "The terraform plan wants to recreate resource ID {v}; I have not applied it.",
+  "script": "latin"
+ },
+ {
+  "bare": "Hey, can you DM me {v}? Mine vanished after the reinstall.",
+  "named": "Hey, can you DM me the meeting recording {v}? Mine vanished after the reinstall.",
+  "script": "latin"
+ },
+ {
+  "bare": "Added a pre-commit check that rejects anything resembling {v}.",
+  "named": "Added a pre-commit check that rejects any filename resembling {v}.",
+  "script": "latin"
+ },
+ {
+  "bare": "Three failed logins, then success with {v} at 02:47.",
+  "named": "Three failed uploads, then success with upload ID {v} at 02:47.",
+  "script": "latin"
+ },
+ {
+  "bare": "Ops wiki, section 3: how to reset {v} after a breach.",
+  "named": "Ops wiki, section 3: how to purge cache entry {v} after a bad release.",
+  "script": "latin"
+ },
+ {
+  "bare": "// fallback to {v} when the env var is unset",
+  "named": "// fallback to build ID {v} when the env var is unset",
+  "script": "latin"
+ },
+ {
+  "bare": "Just realised {v} was in the recording of yesterday's training.",
+  "named": "Just realised ticket number {v} was in the recording of yesterday's training.",
+  "script": "latin"
+ },
+ {
+  "bare": "`make release` needs {v} or it refuses to upload.",
+  "named": "`make release` needs the artifact version {v} or it refuses to upload.",
+  "script": "latin"
+ },
+ {
+  "bare": "Security review finding: {v} is world-readable on the build box.",
+  "named": "Security review finding: log file {v} is world-readable on the build box.",
+  "script": "latin"
+ },
+ {
+  "bare": "Sorry, wrong channel. Please ignore {v} and I'll replace it tonight.",
+  "named": "Sorry, wrong channel. Please ignore thread {v} and I'll repost tonight.",
+  "script": "latin"
+ },
+ {
+  "bare": "I ran the importer with {v}; 4,310 rows loaded, 2 skipped.",
+  "named": "I ran the importer with batch number {v}; 4,310 rows loaded, 2 skipped.",
+  "script": "latin"
+ },
+ {
+  "bare": "New hire got {v} by mistake in their welcome packet.",
+  "named": "New hire got asset tag {v} by mistake in their welcome packet.",
+  "script": "latin"
+ },
+ {
+  "bare": "Use {v} only from the office network.",
+  "named": "Fetch artifact {v} only from the office network.",
+  "script": "latin"
+ },
+ {
+  "bare": "FYI the value after the colon is sensitive: {v}",
+  "named": "FYI the value after the colon is just the trace ID: {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "We should alert whenever {v} appears in outbound traffic.",
+  "named": "We should alert whenever request ID {v} appears twice in outbound traffic.",
+  "script": "latin"
+ },
+ {
+  "bare": "Cutover checklist: [ ] retire {v} [ ] notify finance",
+  "named": "Cutover checklist: [ ] retire deployment {v} [ ] notify finance",
+  "script": "latin"
+ },
+ {
+  "bare": "kubectl describe shows {v} as a literal env value, not a reference.",
+  "named": "kubectl describe shows image digest {v} as a literal env value, not a reference.",
+  "script": "latin"
+ },
+ {
+  "bare": "The old maintainer is the only one who knew {v}.",
+  "named": "The old maintainer is the only one who knew change list {v}.",
+  "script": "latin"
+ },
+ {
+  "bare": "Paste from support: \"my {v} no longer works, help\"",
+  "named": "Paste from support: \"my order {v} no longer shows, help\"",
+  "script": "latin"
+ },
+ {
+  "bare": "Generated {v} and handed it to the billing service.",
+  "named": "Generated invoice number {v} and handed it to the billing service.",
+  "script": "latin"
+ },
+ {
+  "bare": "wait, is {v} the real one or the dummy?",
+  "named": "wait, is build {v} the real one or the dummy?",
+  "script": "latin"
+ },
+ {
+  "bare": "Rollback plan: restore {v} from last week's vault snapshot.",
+  "named": "Rollback plan: restore deployment {v} from last week's snapshot.",
+  "script": "latin"
+ },
+ {
+  "bare": "This comment used to say {v}; edited for obvious reasons.",
+  "named": "This comment used to say commit {v}; edited for accuracy.",
+  "script": "latin"
+ },
+ {
+  "bare": "Our rate limit is tied to {v}, so don't share it with the other squad.",
+  "named": "Our rate limit is tracked per project ID {v}, so don't share it with the other squad.",
+  "script": "latin"
+ },
+ {
+  "bare": "2 matches for {v} in public repositories",
+  "named": "2 matches for checksum {v} in public repositories",
+  "script": "latin"
+ },
+ {
+  "bare": "Once you've memorised {v}, shred the card.",
+  "named": "Once you've copied tracking number {v}, shred the card.",
+  "script": "latin"
+ },
+ {
+  "bare": "I left {v} untouched. Rotating it is your call, since other jobs may use it.",
+  "named": "I left cache entry {v} untouched. Evicting it is your call, since other jobs may use it.",
+  "script": "latin"
+ },
+ {
+  "bare": "Automated notice: {v} will be disabled after 90 days of inactivity.",
+  "named": "Automated notice: artifact {v} will be archived after 90 days of inactivity.",
+  "script": "latin"
+ },
+ {
+  "bare": "Customer success needs {v} to impersonate the account for debugging.",
+  "named": "Customer success needs session replay {v} to view the account for debugging.",
+  "script": "latin"
+ },
+ {
+  "bare": "Half of {v} is in this mail; the rest follows by SMS.",
+  "named": "Half of manifest file {v} is in this mail; the rest follows by SMS.",
+  "script": "latin"
+ },
+ {
+  "bare": "seeding local db... using {v}",
+  "named": "seeding local db... using seed file {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "The fix is trivial: stop passing {v} as a command-line argument.",
+  "named": "The fix is trivial: stop passing the run ID {v} as a command-line argument.",
+  "script": "latin"
+ },
+ {
+  "bare": "Did {v} survive the server rebuild?",
+  "named": "Did volume snapshot {v} survive the server rebuild?",
+  "script": "latin"
+ },
+ {
+  "bare": "RCA draft says an ex-employee still had {v} two months later.",
+  "named": "RCA draft says an ex-employee still had document {v} open two months later.",
+  "script": "latin"
+ },
+ {
+  "bare": "Sharing {v} here for the last time, save it properly.",
+  "named": "Sharing order number {v} here for the last time, save it properly.",
+  "script": "latin"
+ },
+ {
+  "bare": "Why is {v} in the query string?",
+  "named": "Why is the request ID {v} in the query string?",
+  "script": "latin"
+ },
+ {
+  "bare": "Archive the project, but first pull {v} out of its settings.",
+  "named": "Archive the project, but first pull the deployment ID {v} out of its settings.",
+  "script": "latin"
+ },
+ {
+  "bare": "OK: `{v}` accepted, mounting encrypted share.",
+  "named": "OK: revision `{v}` accepted, mounting shared folder.",
+  "script": "latin"
+ },
+ {
+  "bare": "Action for Monday: audit every place where {v} is referenced.",
+  "named": "Action for Monday: audit every place where ticket {v} is referenced.",
+  "script": "latin"
+ },
+ {
+  "bare": "The wizard printed {v} once and will not show it again.",
+  "named": "The wizard printed job number {v} once and will not show it again.",
+  "script": "latin"
+ },
+ {
+  "bare": "my bad, {v} went into the public changelog",
+  "named": "my bad, internal build {v} went into the public changelog",
+  "script": "latin"
+ },
+ {
+  "bare": "Feed {v} to the CLI via stdin, not as a flag.",
+  "named": "Feed commit hash {v} to the CLI via stdin, not as a flag.",
+  "script": "latin"
+ },
+ {
+  "bare": "Outage cause: somebody overwrote {v} with an empty string.",
+  "named": "Outage cause: somebody overwrote cache entry {v} with an empty string.",
+  "script": "latin"
+ },
+ {
+  "bare": "Before handing over the laptop, wipe {v} and the browser profile.",
+  "named": "Before handing over the laptop, wipe downloaded artifact {v} and the browser profile.",
+  "script": "latin"
+ },
+ {
+  "bare": "GitHub flagged {v} in PR comments.",
+  "named": "GitHub flagged pull request head {v} in PR comments.",
+  "script": "latin"
+ },
+ {
+  "bare": "The integration form wants {v} twice, once for confirmation.",
+  "named": "The integration form wants the merchant reference number {v} twice, once for confirmation.",
+  "script": "latin"
+ },
+ {
+  "bare": "I have redacted everything except {v}, which you need to verify first.",
+  "named": "I have redacted everything except trace ID {v}, which you need to verify first.",
+  "script": "latin"
+ },
+ {
+  "bare": "Lock down {v}",
+  "named": "Lock down thread {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "Spoke with the bank's integration desk; they will resend {v} by courier.",
+  "named": "Spoke with the bank's integration desk; they will resend statement number {v} by courier.",
+  "script": "latin"
+ },
+ {
+  "bare": "nginx.conf line 12 -> {v}",
+  "named": "nginx.conf line 12 -> cache zone ID {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "Everything green after I replaced {v}. Closing.",
+  "named": "Everything green after I replaced runner image {v}. Closing.",
+  "script": "latin"
+ },
+ {
+  "bare": "Morning! Overnight the cron mailed {v} to the whole distribution list.",
+  "named": "Morning! Overnight the cron mailed report ID {v} to the whole distribution list.",
+  "script": "latin"
+ },
+ {
+  "bare": "Exit code 0. Side effect: {v} is now in /var/log/syslog.",
+  "named": "Exit code 0. Side effect: job ID {v} is now in /var/log/syslog.",
+  "script": "latin"
+ },
+ {
+  "bare": "How often are we supposed to change {v}?",
+  "named": "How often are we supposed to rebuild image {v}?",
+  "script": "latin"
+ },
+ {
+  "bare": "```\n{v}\n```\nThat is what the old server returned.",
+  "named": "```\n{v}\n```\nThat is the trace ID the old server returned.",
+  "script": "latin"
+ },
+ {
+  "bare": "Whoever holds {v} can issue refunds, so choose carefully.",
+  "named": "Whoever holds case number {v} can issue refunds, so choose carefully.",
+  "script": "latin"
+ },
+ {
+  "bare": "Nothing to commit; I only read {v} and did not print it.",
+  "named": "Nothing to commit; I only read the lockfile checksum {v} and did not print it.",
+  "script": "latin"
+ },
+ {
+  "bare": "Sealed envelope contains {v}. Open only if both admins are unreachable.",
+  "named": "Sealed envelope contains purchase order {v}. Open only if both admins are unreachable.",
+  "script": "latin"
+ },
+ {
+  "bare": "Jenkins masks it in the console, yet {v} shows up in the artifacts.",
+  "named": "Jenkins truncates it in the console, yet digest {v} shows up in the reports.",
+  "script": "latin"
+ },
+ {
+  "bare": "Could you sanity-check {v}? I think there's a trailing newline.",
+  "named": "Could you sanity-check the commit SHA {v}? I think there's a trailing newline.",
+  "script": "latin"
+ },
+ {
+  "bare": "Temporary access ends Sunday; {v} should stop working then.",
+  "named": "Temporary preview ends Sunday; deployment {v} should stop working then.",
+  "script": "latin"
+ },
+ {
+  "bare": "Imported the settings, including {v}, onto the replacement workstation.",
+  "named": "Imported the settings, including workspace ID {v}, onto the replacement workstation.",
+  "script": "latin"
+ },
+ {
+  "bare": "status: pending | owner: unassigned | value: {v}",
+  "named": "status: pending | owner: unassigned | run_id: {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "Burn {v} once the pentest wraps up.",
+  "named": "Archive scan report {v} once the pentest wraps up.",
+  "script": "latin"
+ },
+ {
+  "bare": "For billing reconciliation I still need {v} from the previous vendor.",
+  "named": "For billing reconciliation I still need invoice number {v} from the previous vendor.",
+  "script": "latin"
+ },
+ {
+  "bare": "Tried {v}, tried the backup one, both bounced.",
+  "named": "Tried order number {v}, tried the backup one, both bounced.",
+  "script": "latin"
+ },
+ {
+  "bare": "{v} 先幫我收好，下週回來再跟你拿。",
+  "named": "工單 {v} 先幫我收好，下週回來再跟你拿。",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "剛剛不小心把 {v} 貼到大群組了，怎麼辦？",
+  "named": "剛剛不小心把追蹤編號 {v} 貼到大群組了，怎麼辦？",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "麻煩今天下班前把 `{v}` 換掉",
+  "named": "麻煩今天下班前把快取項目 `{v}` 換掉",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "你那邊還留著 {v} 嗎？",
+  "named": "你那邊還留著訂單 {v} 嗎？",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "測試機上跑的是這個：{v}",
+  "named": "測試機上跑的映像摘要是這個：{v}",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "（{v}）這串昨天就失效了，難怪一直連不上。",
+  "named": "部署（{v}）昨天就失效了，難怪一直連不上。",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "阿明離職前有沒有交接 {v}？",
+  "named": "阿明離職前有沒有交接文件 {v}？",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "待辦：\n1. 更新說明頁\n2. 作廢 {v}",
+  "named": "待辦：\n1. 更新說明頁\n2. 作廢版本號 {v}",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "拜託不要再把 {v} 寫死在程式裡了",
+  "named": "拜託不要再把 commit {v} 寫死在程式裡了",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "「{v}」是舊的那組，新的我晚點私訊給你",
+  "named": "「{v}」是舊的那個 build，新的我晚點私訊給你",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "客服回報登不進去，我拿 {v} 試過一樣失敗",
+  "named": "客服回報登不進去，我查 request ID {v} 看到一樣失敗",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "{v}\n這個放哪裡比較安全？",
+  "named": "附件檔名 {v}\n這個放哪裡比較安全？",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "筆電送修了，裡面存的 {v} 要不要先停用？",
+  "named": "筆電送修了，裡面開的討論串 {v} 要不要先停用？",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "幫我確認一下 {v} 還能不能用",
+  "named": "幫我確認一下 artifact {v} 還能不能用",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "會議記錄：Kevin 負責輪替 {v}，週五前完成。",
+  "named": "會議記錄：Kevin 負責追 trace {v}，週五前完成。",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "正式環境要用 {v} 喔，不要又拿成測試的。",
+  "named": "正式環境要用 image {v} 喔，不要又拿成測試的。",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "我把 {v} 存在共用雲端的記事本裡了",
+  "named": "我把校驗碼 {v} 存在共用雲端的記事本裡了",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "誰動過 {v}？從早上開始流量就怪怪的",
+  "named": "誰動過 PR head {v}？從早上開始流量就怪怪的",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "請參考下面這行\n{v}\n有問題再敲我",
+  "named": "請參考下面這行 session replay\n{v}\n有問題再敲我",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "舊手機丟了，[{v}] 麻煩幫忙註銷。",
+  "named": "舊手機丟了，工作階段紀錄 [{v}] 麻煩幫忙標記。",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "可以把 {v} 轉給廠商嗎，他們在催",
+  "named": "可以把出貨單號 {v} 轉給廠商嗎，他們在催",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "CI 又掛了，log 裡面整串 {v} 都印出來了啦",
+  "named": "CI 又掛了，log 裡面整串 job ID {v} 都印出來了啦",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "{v} 過期前記得續。",
+  "named": "快取 {v} 過期前記得續。",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "新人報到，先給他 {v} 讓他能連進後台。",
+  "named": "新人報到，先給他文件 {v} 讓他熟悉後台。",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "剛產了一組新的：{v}，舊的我明天刪",
+  "named": "剛產了一個新的 release tag：{v}，舊的我明天刪",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "截圖裡那串 {v} 請打上馬賽克再發出去",
+  "named": "截圖裡那串交易序號 {v} 請打上馬賽克再發出去",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "如果 {v} 外流了，要通報給誰？",
+  "named": "如果建置編號 {v} 對不上，要通報給誰？",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "env 檔裡補上 {v} 就會動了",
+  "named": "env 檔裡補上版本雜湊 {v} 就會動了",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "他信裡直接附了 {v}，連加密都沒有",
+  "named": "他信裡直接附了報價單號 {v}，連說明都沒有",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "先別 merge，{v} 還躺在 diff 裡面",
+  "named": "先別 merge，變更集 {v} 還躺在 diff 裡面",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "複製貼上的時候少了最後一碼，正確的是 {v}",
+  "named": "複製貼上的時候少了最後一碼，正確的料號是 {v}",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "LINE 上傳給我就好：{v} 這種格式對吧",
+  "named": "LINE 上傳給我就好：預約代號 {v} 這種格式對吧",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "每季要換一次，這季的 {v} 已經上線",
+  "named": "每季出一版，這季的 build {v} 已經上線",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "不要在直播畫面上露出 {v}！",
+  "named": "不要在直播畫面上露出訂位代號 {v}！",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "查一下 {v} 最後一次是什麼時候被使用的",
+  "named": "查一下 layer digest {v} 最後一次是什麼時候被拉取的",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "交接事項裡的 {v}，我改放到保險箱了。",
+  "named": "交接事項裡的合約編號 {v}，我改放到資料夾了。",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "腳本跑到一半跳錯，參數帶的是 {v}",
+  "named": "腳本跑到一半跳錯，參數帶的是 run ID {v}",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "嗨，{v} 可以借我用一下嗎？我的壞了",
+  "named": "嗨，sandbox {v} 可以借我用一下嗎？我的壞了",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "稽核要求：{v} 不得以明文保存。",
+  "named": "稽核要求：單據號碼 {v} 不得任意刪除。",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "換好了，現在是 {v}，大家重開一下服務",
+  "named": "換好了，現在的 deployment 是 {v}，大家重開一下服務",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "備忘：{v}（週末要停掉）",
+  "named": "備忘：排程執行 {v}（週末要停掉）",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "吼，又是誰把 {v} 放進公開的 repo",
+  "named": "吼，又是誰把快照 {v} 放進公開的 repo",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "報修系統的 {v} 打錯三次就鎖住了",
+  "named": "報修系統的案號 {v} 打錯三次就查不到了",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "我手抄在便利貼上：{v}",
+  "named": "我手抄在便利貼上的包裹單號：{v}",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "等 {v} 生效之後，再把防火牆規則打開。",
+  "named": "等 rollout {v} 生效之後，再把防火牆規則打開。",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "麻煩 QA 用 {v} 重跑一次登入流程",
+  "named": "麻煩 QA 用測試批次 {v} 重跑一次登入流程",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "原本那串 {v} 被系統退掉了，理由沒寫",
+  "named": "原本那筆退款編號 {v} 被系統退掉了，理由沒寫",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "Slack 歷史訊息還搜得到 {v}，要清一下",
+  "named": "Slack 歷史訊息還搜得到 message ID {v}，要清一下",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "{v} 給外包用的，專案結束就收回",
+  "named": "看板 {v} 給外包用的，專案結束就收回",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "重設之後拿到 {v}，但 app 還是不認",
+  "named": "重整之後拿到 correlation ID {v}，但 app 還是不認",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "問一下喔，{v} 是個人的還是整組共用的？",
+  "named": "問一下喔，資料夾代碼 {v} 是個人的還是整組共用的？",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "部署前檢查清單第三項：`{v}` 已寫入 vault",
+  "named": "部署前檢查清單第三項：tag `{v}` 已寫入紀錄",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "唸給你聽太慢，我直接打：{v}",
+  "named": "唸給你聽太慢，我直接打會員編號：{v}",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "昨晚的告警跟 {v} 有關，來源 IP 很可疑",
+  "named": "昨晚的告警跟 span {v} 有關，來源 IP 很可疑",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "幫我把設定檔裡的 {v} 換成環境變數",
+  "named": "幫我把設定檔裡的專案 ID {v} 換成環境變數",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "剛剛螢幕分享的時候 {v} 被看到了吧？",
+  "named": "剛剛螢幕分享的時候工單 {v} 被看到了吧？",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "這台印表機設定要輸入 {v}，貼在機身旁邊",
+  "named": "這台印表機的財產編號是 {v}，貼在機身旁邊",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "收到，{v} 我存好了 👌",
+  "named": "收到，回報單 {v} 我存好了 👌",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "不確定 {v} 是不是還有人在用，先停一天觀察",
+  "named": "不確定 container {v} 是不是還有人在用，先停一天觀察",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "給你：{v}。用完請刪訊息。",
+  "named": "給你 gist：{v}。看完請刪訊息。",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "migration 需要 {v} 才能寫入資料庫",
+  "named": "migration 紀錄 {v} 才剛寫入資料庫",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "老闆問 {v} 有沒有備份，我答不出來",
+  "named": "老闆問簡報檔 {v} 有沒有備份，我答不出來",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "依照 SOP，{v} 要兩個人分開保管。",
+  "named": "依照 SOP，驗收單 {v} 要兩個人分別簽收。",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "本機跑得過、雲端跑不過，因為雲端沒有 {v}",
+  "named": "本機跑得過、雲端跑不過，因為雲端沒有 artifact {v}",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "退掉舊的之後，改用 {v} 就好",
+  "named": "退掉舊的之後，改用訂閱單號 {v} 就好",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "`{v}` ← 這個拿去打 API 回 401",
+  "named": "`{v}` ← 這個 request ID 打 API 回 401",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "工讀生把 {v} 寫在白板上，拍照的人注意一下",
+  "named": "工讀生把場次代碼 {v} 寫在白板上，拍照的人注意一下",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "半夜三點有人拿 {v} 一直打我們的端點",
+  "named": "半夜三點 workflow run {v} 一直打我們的端點",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "給財務系統的 {v}，請勿轉寄。",
+  "named": "給財務系統的發票號碼 {v}，請勿轉寄。",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "我忘了 {v} 放哪，只好重新申請",
+  "named": "我忘了工單 {v} 放哪，只好重新申請",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "麻煩貼一下你用的 {v}，我對對看",
+  "named": "麻煩貼一下你用的 base commit {v}，我對對看",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "雙方約定好用 {v} 來簽章，之後別改",
+  "named": "雙方約定好用範本 {v} 來簽章，之後別改",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "升級完記得重新綁定 {v}",
+  "named": "升級完記得重新綁定 webhook 傳送紀錄 {v}",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "看起來 {v} 是半年前的，從沒換過耶",
+  "named": "看起來快取映像 {v} 是半年前的，從沒換過耶",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "急！客戶那邊的 {v} 被同事轉寄出去了",
+  "named": "急！客戶那邊的訂單編號 {v} 被同事轉寄出去了",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "把 {v} 塞到 GitHub Actions 的設定頁了",
+  "named": "把 SHA {v} 塞到 GitHub Actions 的設定頁了",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "wiki 上那頁寫著 {v}，全公司都看得到",
+  "named": "wiki 上那頁寫著頁面 ID {v}，全公司都看得到",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "兩邊的 {v} 對不起來，所以握手失敗",
+  "named": "兩邊的 checksum {v} 對不起來，所以下載失敗",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "旅館給的 {v} 我傳到家族群組了",
+  "named": "旅館給的訂房編號 {v} 我傳到家族群組了",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "順手 rotate 一下 {v}，謝啦",
+  "named": "順手 rebuild 一下 pipeline {v}，謝啦",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "測完了，{v} 可以安心銷毀。",
+  "named": "測完了，暫存 artifact {v} 可以安心銷毀。",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "記得喔，下次輸入 {v} 前先看一下旁邊有沒有人",
+  "named": "記得喔，下次輸入取件編號 {v} 前先看一下隊伍有沒有排錯",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "上面寫的 {v} 跟我手上這份不一樣",
+  "named": "上面寫的修訂版號 {v} 跟我手上這份不一樣",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "本週值班表附註：緊急時用 {v} 進機房系統",
+  "named": "本週值班表附註：緊急時查事件單 {v} 再進機房",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "麻煩回收 {v}，人已經調部門了",
+  "named": "麻煩回收設備借用單 {v}，人已經調部門了",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "他說 {v} 是他自己生的，沒登記在任何地方",
+  "named": "他說分支快照 {v} 是他自己生的，沒登記在任何地方",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "快速筆記 {v} 明天處理",
+  "named": "快速筆記 thread {v} 明天處理",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "週會前把 {v} 準備好，demo 要用",
+  "named": "週會前把預覽部署 {v} 準備好，demo 要用",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "咦，{v} 怎麼會出現在客戶看得到的頁面上？",
+  "named": "咦，錯誤事件 ID {v} 怎麼會出現在客戶看得到的頁面上？",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "雲端主控台只顯示一次，我先記成 {v}，你核對一下",
+  "named": "雲端主控台的執行個體編號，我先記成 {v}，你核對一下",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "这个 {v} 先别发到群里，私下给我。",
+  "named": "这个工单号 {v} 先别发到群里，私下给我。",
+  "script": "zh-Hans"
+ },
+ {
+  "bare": "线上环境的 {v} 是谁改的？",
+  "named": "线上环境的镜像摘要 {v} 是谁改的？",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "麻烦把 {v} 从代码里删掉再提交",
+  "named": "麻烦把提交哈希 {v} 从代码里删掉再提交",
+  "script": "zh-Hans"
+ },
+ {
+  "bare": "我电脑重装了，{v} 找不回来了",
+  "named": "我电脑重装了，文档编号 {v} 找不回来了",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "新的已经生成：{v}，请尽快替换。",
+  "named": "新的构建号已经生成：{v}，请尽快替换。",
+  "script": "zh-Hans"
+ },
+ {
+  "bare": "`{v}` 还能用吗？我这边一直报错",
+  "named": "请求 ID `{v}` 还能查吗？我这边一直报错",
+  "script": "zh-Hans"
+ },
+ {
+  "bare": "运维要求下周统一作废 {v}",
+  "named": "运维要求下周统一归档流水号 {v}",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "{v} 泄露了的话会有什么后果",
+  "named": "快递单号 {v} 泄露了的话会有什么后果",
+  "script": "zh-Hans"
+ },
+ {
+  "bare": "把 {v} 配到测试服务器上就行",
+  "named": "把版本标签 {v} 配到测试服务器上就行",
+  "script": "zh-Hans"
+ },
+ {
+  "bare": "聊天记录里还有 {v}，记得撤回。",
+  "named": "聊天记录里还有订单号 {v}，记得撤回。",
+  "script": "zh-Hans"
+ },
+ {
+  "bare": "财务那台机器用的是 {v} 吧",
+  "named": "财务那台机器的资产编号是 {v} 吧",
+  "script": "zh-Hans"
+ },
+ {
+  "bare": "部署脚本读取 {v} 失败",
+  "named": "部署脚本读取缓存条目 {v} 失败",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "离职同事手上的 {v} 要收回来",
+  "named": "离职同事手上的任务编号 {v} 要收回来",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "别截图！{v} 在屏幕右下角呢",
+  "named": "别截图！会话回放 {v} 在屏幕右下角呢",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "[{v}] 这串我存到备忘录了",
+  "named": "[{v}] 这串链路追踪 ID 我存到备忘录了",
+  "script": "zh-Hans"
+ },
+ {
+  "bare": "{v} は後で削除しておいてください。",
+  "named": "ビルド {v} は後で削除しておいてください。",
+  "script": "latin"
+ },
+ {
+  "bare": "すみません、{v} を誤って全体チャンネルに投稿しました。",
+  "named": "すみません、注文番号 {v} を誤って全体チャンネルに投稿しました。",
+  "script": "latin"
+ },
+ {
+  "bare": "本番の `{v}` を今日中に差し替えます",
+  "named": "本番のデプロイ `{v}` を今日中に差し替えます",
+  "script": "latin"
+ },
+ {
+  "bare": "これってまだ有効？ {v}",
+  "named": "このキャッシュエントリってまだ有効？ {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "引き継ぎメモに {v} を書いておきました。",
+  "named": "引き継ぎメモにドキュメントID {v} を書いておきました。",
+  "script": "latin"
+ },
+ {
+  "bare": "「{v}」で接続できるか試してもらえますか",
+  "named": "「{v}」というリクエストIDのログを見てもらえますか",
+  "script": "latin"
+ },
+ {
+  "bare": "退職者が持っていた {v} を無効化してください",
+  "named": "退職者が担当していたチケット {v} を完了にしてください",
+  "script": "latin"
+ },
+ {
+  "bare": "新しいのを発行しました：{v}",
+  "named": "新しいコミットを作りました：{v}",
+  "script": "latin"
+ },
+ {
+  "bare": "{v} どこに保管するのが正解ですか？",
+  "named": "成果物 {v} どこに保管するのが正解ですか？",
+  "script": "latin"
+ },
+ {
+  "bare": "スクショに {v} が写り込んでるので差し替えて！",
+  "named": "スクショにトレースID {v} が写り込んでるので差し替えて！",
+  "script": "latin"
+ },
+ {
+  "bare": "環境変数に {v} を設定したら動きました。",
+  "named": "環境変数にイメージダイジェスト {v} を設定したら動きました。",
+  "script": "latin"
+ },
+ {
+  "bare": "紛失した端末に入っていたのは {v} です",
+  "named": "紛失した端末で開いていたのはスレッド {v} です",
+  "script": "latin"
+ },
+ {
+  "bare": "念のため {v} は来週ローテーションします",
+  "named": "念のためファイル {v} は来週ローテーションします",
+  "script": "latin"
+ },
+ {
+  "bare": "メールで {v} をそのまま送るのはやめましょう",
+  "named": "メールで受付番号 {v} をそのまま送るのはやめましょう",
+  "script": "latin"
+ },
+ {
+  "bare": "（{v}）※社外秘",
+  "named": "（チェックサム {v}）※参考",
+  "script": "zh-Hant"
+ },
+ {
+  "bare": "テスト用の {v} が本番に混ざってる気がする",
+  "named": "テスト用のリリースタグ {v} が本番に混ざってる気がする",
+  "script": "latin"
+ },
+ {
+  "bare": "誰か {v} を使いましたか？深夜にアクセスがありました。",
+  "named": "誰かPRのhead {v} を使いましたか？深夜にアクセスがありました。",
+  "script": "latin"
+ },
+ {
+  "bare": "お疲れさまです。{v} を共有しますので、確認後に消してください。",
+  "named": "お疲れさまです。セッションリプレイ {v} を共有しますので、確認後に閉じてください。",
+  "script": "latin"
+ },
+ {
+  "bare": "手元の控えは {v} だけど合ってる？",
+  "named": "手元の伝票番号は {v} だけど合ってる？",
+  "script": "latin"
+ },
+ {
+  "bare": "CIのログに {v} が丸見えです…",
+  "named": "CIのログにジョブID {v} が丸見えです…",
+  "script": "latin"
+ },
+ {
+  "bare": "{v} 이거 단톡방에 올리면 안 되는 거 맞죠?",
+  "named": "커밋 {v} 이거 단톡방에 올리면 안 되는 거 맞죠?",
+  "script": "latin"
+ },
+ {
+  "bare": "퇴사자가 쓰던 {v} 오늘 중으로 폐기해 주세요.",
+  "named": "퇴사자가 쓰던 문서 {v} 오늘 중으로 정리해 주세요.",
+  "script": "latin"
+ },
+ {
+  "bare": "새로 받은 건 {v} 입니다",
+  "named": "새로 받은 주문번호는 {v} 입니다",
+  "script": "latin"
+ },
+ {
+  "bare": "`{v}` 로 접속하니까 거부돼요",
+  "named": "`{v}` 요청 ID로 조회하니까 거부돼요",
+  "script": "latin"
+ },
+ {
+  "bare": "노트북 잃어버렸는데 {v} 저장돼 있었어요",
+  "named": "노트북 잃어버렸는데 빌드 {v} 저장돼 있었어요",
+  "script": "latin"
+ },
+ {
+  "bare": "설정 파일에서 {v} 빼고 다시 올려 주세요",
+  "named": "설정 파일에서 이미지 다이제스트 {v} 빼고 다시 올려 주세요",
+  "script": "latin"
+ },
+ {
+  "bare": "메모장에 적어 둠: {v}",
+  "named": "메모장에 적어 둔 송장번호: {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "혹시 {v} 언제 마지막으로 바꿨는지 아세요?",
+  "named": "혹시 배포 {v} 언제 마지막으로 바꿨는지 아세요?",
+  "script": "latin"
+ },
+ {
+  "bare": "테스트 끝났으면 {v}는 지워도 됩니다.",
+  "named": "테스트 끝났으면 아티팩트 {v}는 지워도 됩니다.",
+  "script": "latin"
+ },
+ {
+  "bare": "로그에 [{v}] 그대로 찍혀 있네요",
+  "named": "로그에 트레이스 ID [{v}] 그대로 찍혀 있네요",
+  "script": "latin"
+ },
+ {
+  "bare": "¿Me puedes reenviar {v} antes de la reunión?",
+  "named": "¿Me puedes reenviar el pedido {v} antes de la reunión?",
+  "script": "latin"
+ },
+ {
+  "bare": "He dejado {v} en el canal equivocado, ¿lo borro ya?",
+  "named": "He dejado el hilo {v} en el canal equivocado, ¿lo borro ya?",
+  "script": "latin"
+ },
+ {
+  "bare": "Hay que cambiar `{v}` cuando se vaya el proveedor.",
+  "named": "Hay que cambiar el despliegue `{v}` cuando se vaya el proveedor.",
+  "script": "latin"
+ },
+ {
+  "bare": "Perdí el móvil y tenía guardado {v}.",
+  "named": "Perdí el móvil y tenía guardado el número de reserva {v}.",
+  "script": "latin"
+ },
+ {
+  "bare": "Para las pruebas de mañana usad esto: {v}",
+  "named": "Para las pruebas de mañana usad esta compilación: {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "{v} liegt jetzt im Team-Ordner, bitte nicht weiterleiten.",
+  "named": "Die Prüfsumme {v} liegt jetzt im Team-Ordner, bitte nicht weiterleiten.",
+  "script": "latin"
+ },
+ {
+  "bare": "Kannst du {v} bis Freitag austauschen?",
+  "named": "Kannst du das Artefakt {v} bis Freitag austauschen?",
+  "script": "latin"
+ },
+ {
+  "bare": "Im Screenshot sieht man leider {v}.",
+  "named": "Im Screenshot sieht man leider die Trace-ID {v}.",
+  "script": "latin"
+ },
+ {
+  "bare": "Der alte Wert war {v}, der funktioniert seit gestern nicht mehr.",
+  "named": "Der alte Commit war {v}, der baut seit gestern nicht mehr.",
+  "script": "latin"
+ },
+ {
+  "bare": "Wo speichern wir eigentlich {v}?",
+  "named": "Wo speichern wir eigentlich die Dokumentnummer {v}?",
+  "script": "latin"
+ },
+ {
+  "bare": "Tu peux me renvoyer {v} en privé ?",
+  "named": "Tu peux me renvoyer le ticket {v} en privé ?",
+  "script": "latin"
+ },
+ {
+  "bare": "J'ai collé {v} dans le mauvais salon, désolé.",
+  "named": "J'ai collé l'identifiant de requête {v} dans le mauvais salon, désolé.",
+  "script": "latin"
+ },
+ {
+  "bare": "À révoquer dès lundi : {v}",
+  "named": "Image à reconstruire dès lundi : {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "La prod utilise toujours {v}, personne ne l'a renouvelé.",
+  "named": "La prod utilise toujours le build {v}, personne ne l'a mis à jour.",
+  "script": "latin"
+ },
+ {
+  "bare": "Garde bien « {v} », on ne pourra pas le réafficher.",
+  "named": "Garde bien la commande « {v} », on ne pourra pas la retrouver.",
+  "script": "latin"
+ },
+ {
+  "bare": "Alguém sabe se {v} ainda está ativo?",
+  "named": "Alguém sabe se a implantação {v} ainda está ativa?",
+  "script": "latin"
+ },
+ {
+  "bare": "Mandei {v} por e-mail sem querer para o cliente.",
+  "named": "Mandei o número do pedido {v} por e-mail sem querer para o cliente.",
+  "script": "latin"
+ },
+ {
+  "bare": "Troca {v} depois que o estagiário sair, por favor.",
+  "named": "Troca o artefato {v} depois que o estagiário sair, por favor.",
+  "script": "latin"
+ },
+ {
+  "bare": "Anotei aqui para não perder: {v}",
+  "named": "Anotei aqui o protocolo para não perder: {v}",
+  "script": "latin"
+ },
+ {
+  "bare": "O script quebrou quando tentei usar {v} no servidor novo.",
+  "named": "O script quebrou quando tentei usar o commit {v} no servidor novo.",
+  "script": "latin"
+ },
+ {
+  "bare": "Anh gửi riêng cho em {v} nhé, đừng đăng lên nhóm.",
+  "named": "Anh gửi riêng cho em mã đơn hàng {v} nhé, đừng đăng lên nhóm.",
+  "script": "latin"
+ },
+ {
+  "bare": "Em lỡ đẩy {v} lên repo công khai rồi.",
+  "named": "Em lỡ đẩy bản build {v} lên repo công khai rồi.",
+  "script": "latin"
+ },
+ {
+  "bare": "Tuần sau nhớ thay {v} trên máy chủ.",
+  "named": "Tuần sau nhớ thay bản triển khai {v} trên máy chủ.",
+  "script": "latin"
+ },
+ {
+  "bare": "{v} còn dùng được không chị?",
+  "named": "Request ID {v} còn tra được không chị?",
+  "script": "latin"
+ },
+ {
+  "bare": "Máy bị mất có lưu `{v}`, cần xử lý gấp.",
+  "named": "Máy bị mất có lưu tài liệu số `{v}`, cần xử lý gấp.",
+  "script": "latin"
+ }
+]

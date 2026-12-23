@@ -1,5 +1,7 @@
 # Release 2026.12: what changed since 2026.10
 
+> Use [2026.12.1](release_2026.12.1.md) in place of this release. This one misses many secrets in plain sentences.
+
 This release aims at one thing: fewer false secret warnings in coding-agent sessions, without losing real secrets. It adds a second small model, the judge. It is not better everywhere. It finds fewer names of public people, and slightly fewer usernames.
 
 ## What is new

@@ -12,4 +12,4 @@ ba = "ba"
 
 [files]
 # Datasets and evaluation sets: their text is data, and a spelling fix would change the gold.
-extend-exclude = ["*.jsonl"]
+extend-exclude = ["*.jsonl", "synthetic/sentence_pairs.json", "experiments/judge/blind_sentences.json"]

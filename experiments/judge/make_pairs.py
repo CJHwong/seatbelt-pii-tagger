@@ -14,6 +14,7 @@ import json
 import random
 import re
 import string
+import sys
 from pathlib import Path
 
 from frames import (
@@ -31,8 +32,33 @@ from frames import (
     WEAK_PASSWORDS,
     WORDS,
 )
+from sentences import (
+    CHINESE_ACTS,
+    CHINESE_IDS,
+    CHINESE_WHEN,
+    CHINESE_WHO,
+    CHINESE_WHOLE,
+    CLAUSES_AFTER,
+    CLAUSES_BEFORE,
+    ENGLISH_ACTS,
+    ENGLISH_WHEN,
+    ENGLISH_WHERE,
+    ENGLISH_WHO,
+    ENGLISH_WHOLE,
+    OTHER_IDS,
+    OTHER_WHOLE,
+    WRAPS,
+)
 
-OUT = Path(__file__).resolve().parents[2] / "data/synthetic/secret_judge"
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "data/synthetic/secret_judge"
+sys.path.insert(0, str(ROOT / "scripts"))
+from sentence_contrast import bare_id, load_bare_id_frames, load_pairs
+
+BARE_ID_FRAMES = load_bare_id_frames()
+ID_SLOT = re.compile(r"\{(commit|short|digest|uuid)\}")
+COMMIT = re.compile("[0-9a-f]{40}")
+WRITTEN_PAIRS = load_pairs()
 ALPHANUMERIC = string.ascii_letters + string.digits
 HEX = "0123456789abcdef"
 SLOT = "\0"  # stands for the value until its place in the row is known
@@ -55,6 +81,11 @@ PREFIXES = [
     "default",
 ]
 SUFFIXES = ["a", "b", "1", "2", "value", "prod", "enc", "text"]
+SENTENCE_SHARE = 0.5  # sentence pairs per draw of the other kinds
+BARE_ID_SHARE = 0.15  # terminal output with unnamed commits, digests and UUIDs, per draw
+UNCLEAR_SHARE = 0.24  # names that say nothing: the value stays a secret
+DISTRACTED_SHARE = 0.4  # secrets with an ID's name elsewhere in the sentence
+WRITTEN_SHARE = 0.7  # of those pairs, the share from sentence_pairs.json; the rest are composed
 HARMLESS_WORD_NAMES = ["user name", "database", "role", "host", "owner", "profile"]
 
 
@@ -164,9 +195,65 @@ def password_rows(picker: random.Random) -> list[dict]:
     return rows
 
 
+def sentence(picker: random.Random) -> tuple[str, list[str]]:
+    """A sentence about a value that nothing names, and the ID names that fit its language."""
+    kind = picker.random()
+    if kind < 0.4:
+        parts = [picker.choice(part) for part in (ENGLISH_WHO, ENGLISH_ACTS, ENGLISH_WHERE, ENGLISH_WHEN)]
+        return " ".join(part for part in parts if part) + picker.choice([".", ".", "", "!"]), ID_NAMES
+    if kind < 0.7:
+        return picker.choice(ENGLISH_WHOLE), ID_NAMES
+    if kind < 0.8:
+        return "".join(picker.choice(part) for part in (CHINESE_WHO, CHINESE_WHEN, CHINESE_ACTS)), CHINESE_IDS
+    if kind < 0.92:
+        return picker.choice(CHINESE_WHOLE), CHINESE_IDS
+    return picker.choice(OTHER_WHOLE), OTHER_IDS
+
+
+def distracted(picker: random.Random, text: str) -> str:
+    """The sentence with a clause that holds an ID's name but does not name the value."""
+    if picker.random() < 0.6:
+        return picker.choice(CLAUSES_BEFORE).format(n=picker.choice(ID_NAMES)) + text
+    return text + picker.choice(CLAUSES_AFTER).format(n=picker.choice(ID_NAMES))
+
+
+def sentence_value(picker: random.Random) -> str:
+    """A value for a sentence. 40 hex characters are a git commit far more often than a secret."""
+    made = token(picker)
+    return sentence_value(picker) if COMMIT.fullmatch(made) else made
+
+
+def sentence_pair(picker: random.Random, value: str) -> list[dict]:
+    """One value in one sentence, where nothing names it and where an ID's name does."""
+    if picker.random() < WRITTEN_SHARE:
+        pair = picker.choice(WRITTEN_PAIRS)
+        bare, named = pair["bare"], pair["named"]
+    else:
+        frame, id_names = sentence(picker)
+        wrapped = picker.choice(WRAPS)
+        article = picker.choice(["", "the "]) if id_names is not CHINESE_IDS else ""
+        name = f"{article}{picker.choice(id_names)}{picker.choice([' ', ' ', ': '])}"
+        bare, named = frame.replace("{v}", wrapped), frame.replace("{v}", name + wrapped)
+    if picker.random() < DISTRACTED_SHARE:
+        bare = distracted(picker, bare)
+    return [row(picker, bare, value, True, {}), row(picker, named, value, False, {})]
+
+
+def bare_id_rows(picker: random.Random) -> list[dict]:
+    """Terminal output where no word names the commit, digest or UUID. One of its values is marked."""
+    frame = picker.choice(BARE_ID_FRAMES)
+    slots = list(ID_SLOT.finditer(frame))
+    marked = picker.choice(slots)
+    value = bare_id(picker, marked[1])
+    fill = lambda text: ID_SLOT.sub(lambda slot: bare_id(picker, slot[1]), text)
+    before, after = fill(frame[: marked.start()]), fill(frame[marked.end() :])
+    text, start = surrounded(picker, before + value + after, len(before))
+    return [{"text": text, "candidates": [{"start": start, "end": start + len(value), "target": 0.0, "weight": 1.0}]}]
+
+
 def draw(picker: random.Random) -> list[dict]:
     kind, value = picker.random(), token(picker)
-    if picker.random() < 0.16:
+    if picker.random() < UNCLEAR_SHARE:
         return [unclear_name_row(picker, value)]
     if kind < 0.72:
         return named_pair(picker, value)
@@ -179,8 +266,13 @@ def draw(picker: random.Random) -> list[dict]:
 
 
 def build(draws: int, seed: int) -> list[dict]:
+    """The rows of 2026.12 and then the sentence pairs, so the earlier rows stay the same."""
     picker = random.Random(seed)
     rows = [made for _ in range(draws) for made in draw(picker)]
+    for _ in range(int(draws * SENTENCE_SHARE)):
+        rows += sentence_pair(picker, sentence_value(picker))
+    for _ in range(int(draws * BARE_ID_SHARE)):
+        rows += bare_id_rows(picker)
     picker.shuffle(rows)
     return rows
 
